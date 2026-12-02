@@ -43,3 +43,7 @@ certification. Everything in it is a fictional teaching scenario.
 **Open questions:** Whether the ranking change was meant to apply to responders who decline (asked 14 Aug, no answer on the page). Real weekly acceptance numbers since 4.2 (not yet seen). Whether Availability Confidence, marked Committed for 4.2, shipped.
 
 **Rules:** Tell the engineering manager before changing values in `config.py`. Tell the Supply team before changing the availability record's shape. Never try to identify responders.
+
+**Support picture (wiki comments on 4.2):** Callout tickets ran about 3x normal from 12 Aug. On 26 Aug the split was roughly two thirds "phone never goes off" and one third "gone before I could answer".
+**Candidate causes:** The investigation plan lists seven (seasonal, 60s ping wait, ranking weights, decline and miss penalties, travel-time estimates, phones not getting pings, how the rate is measured). None has been tested against the database yet.
+**Where the files are:** The ping description and the investigation plan are on the `dispatch-ping-description` branch on GitHub. `main` has only the CLAUDE.md update.
