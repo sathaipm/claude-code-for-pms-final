@@ -1,47 +1,31 @@
-# Dispatch PM onboarding plan (first 30 days) — DRAFT
+# What went wrong with 4.2? Investigation plan — DRAFT
 
-*Built from the Rook wiki (About Rook, Glossary, Team directory, Releases, Q3 roadmap, product briefs, the 4.2 comments), Priya's handover and the dispatch-routing code. Draft for the PM to edit; nobody has reviewed it.*
+**For:** the Dispatch team. **Scope:** investigation only. **Done when:** each candidate cause has evidence for or against it. Not time-boxed.
 
-## Goal for the first month
-Understand how Dispatch decides who gets pinged, establish what actually happened to acceptance after 4.2 using real numbers, and agree with the Director of Product what you are committed to.
+**What we know (from the wiki, code and changelog):** 4.2 shipped 12 Aug 2026. Pings taken fell and support tickets rose to about 3x normal from 12 Aug. Tickets fall into two themes: the phone never goes off, and the ping is gone before the responder can answer. 4.2 changed the ranking weights (proximity 0.45→0.60, recent acceptance 0.40→0.25) and cut the ping wait from 90s to 60s in the same release. No real weekly acceptance numbers have been shared yet.
 
-## Week 1: Learn the product and the people
-| Do | With | Why |
-|---|---|---|
-| Read the ping description (`how-dispatch-decides-who-gets-pinged.md`) and walk the staff engineer through it | Wen Li (Staff Engineer) | Priya says there is no good document, only a conversation. Confirm what I wrote is right. |
-| Ask the open 4.2 question: should the ranking change apply to responders who've been turning jobs down? Was that a decision? | Wen Li, Marcus Oyelaran | Raised 14 Aug, no answer on the page. |
-| Intro and standing 15 minutes | Nadia Hoffmann (Support Lead) | Hears handler complaints first. Has the ticket breakdown ready. |
-| Intro; agree how to get real numbers | Marcus Oyelaran (Eng Manager), Ravi Menon (Data Analyst) | Marcus is your first stop for anything unclear. Ravi reports weekly on how often responders take pings. |
-| Intro | Helen Achebe (Director of Product) | Your director. See Week 2. |
-| Learn the vocabulary: ping, taken, turned down, missed, ping wait, acceptance rate, time-to-accept, coverage gap | Glossary | Several terms mean something specific at Rook. |
+## Candidate causes
+All are open. None is assumed.
 
-## Week 2: Get the facts on 4.2
-- **Get the real weekly numbers from Ravi:** acceptance rate and time-to-accept, before and after 12 Aug, with taken, turned down and missed shown separately. Ask for the same weeks in earlier years, to test the seasonal explanation.
-- **Get the support ticket breakdown from Nadia:** the "phone never goes off" and "gone before I could answer" split, over time.
-- **Understand the two changes separately:** the ranking weights (proximity 0.45→0.60, recent acceptance 0.40→0.25) and the ping wait (90s→60s). Both shipped together, so ask whether the data can tell them apart.
-- **Read the customer interviews** (Customer interviews database in the wiki). Sofia Marino ran them.
-- **Write down what you know and what you don't.** Priya's view (seasonal) and the support lead's view (the 60s cut explains one theme) are opinions until the numbers are in.
+| # | Candidate | Would be supported by | Would be ruled out by | Where to look |
+|---|---|---|---|---|
+| 1 | **Seasonal dip.** August is always soft. | Similar drop in August of earlier years, at the same size | Earlier Augusts show no comparable drop | Weekly numbers from the data analyst for prior years. The database only covers 29 Jun–6 Sep 2026, so it can't show this alone. |
+| 2 | **60s ping wait.** Responders can't answer in time. | More missed pings after 12 Aug; fewer answers arriving between 60 and 90s before; the "gone before I could answer" tickets | Missed pings flat after 12 Aug | `pings` (outcome, times); `support_tickets`; the glossary separates missed from turned down |
+| 3 | **Ranking weights.** Proximity up, acceptance history down. | Different responders at the top of the list; pings concentrating on fewer responders; some responders pinged far less | Same responders pinged at the same rates before and after | `pings`, `responders`, `callouts`; `routing.py`, `config.py` |
+| 4 | **Declined and missed pings pull responders down the list.** A decline costs 0.12 and an accept earns 0.08; a miss counts as a decline; the score never fades. | Responders who missed pings after 12 Aug are pinged less afterwards | Pings per responder don't follow their earlier misses | `pings` over time per responder; `history.py`; the engineering manager's open question on how the change treats decliners |
+| 5 | **Travel-time estimates differ from real travel times.** Proximity now carries more weight. | Large gaps between estimated and actual minutes for some responders or areas | Estimates close to actual everywhere | `travel_times` (estimated vs actual) |
+| 6 | **Phones not getting pings.** "Phone never goes off" is the larger ticket theme. | Pings recorded as sent but never opened; tickets clustered on certain devices or handlers | Delivery fine; pings reach phones | `pings`; `support_tickets`; 4.1 push reliability and 4.2 duplicate-notification fix notes |
+| 7 | **The measure itself.** Acceptance rate may be moving for reasons that aren't about responders. | Rate shifts with the mix of callouts, regions or capabilities | Rate moves with the mix held fixed | `callouts` by region and capability; the data analyst's definition of the weekly figure |
 
-## Week 3: Commitments and priorities
-- **With Helen Achebe:** go through the Q3 roadmap and decide which items are still commitments. Specifically:
-  - Availability Confidence is marked Committed for 4.2 but isn't in the 4.2 release notes.
-  - Ping timeout tuning is marked Committed for 4.2. Confirm whether the 90→60s cut was that item or only part of it.
-  - Requisition approval chains is Committed for 4.3. It is a Supply item and its brief has grown well beyond its first ask.
-  - Handler phone app and shared cover are Q4 explorations.
-- **Don't spend time on** console filter persistence tickets. Priya calls them cosmetic noise.
+## Steps
+1. Get the weekly numbers (acceptance rate, time-to-accept; taken, turned down and missed shown separately) from the data analyst, before and after 12 Aug and for earlier years (candidate 1, 7).
+2. Get the ticket breakdown by theme from the support lead (2, 6).
+3. Compare pings before and after 12 Aug in the database: missed vs turned down, and pings per responder (2, 3, 4).
+4. Check estimated vs actual travel time in `travel_times` (5).
+5. Ask the staff engineer to confirm how ranking and history behave for responders who decline or miss (3, 4), and whether the 14 Aug question was ever settled.
+6. Record for each candidate: evidence found, which way it points, how sure we are.
 
-## Week 4: Share a view
-- Write a short note for Marcus, Helen and Nadia: what the data shows about 4.2, what is still unknown, and what you propose to do next.
-- Decide with engineering whether any change to the ranking or the ping wait is warranted. Per `config.py`, tell the engineering manager before changing any tuning value.
-- Put the ping description in the wiki after Wen Li has reviewed it.
-
-## Things to keep in mind
-- **Supply depends on Dispatch.** Rook Supply reads the responder availability record. Tell the Supply team before changing its shape.
-- **Responder identity.** Rook never stores real identities. Don't design anything that assumes it does, and don't try to work out who anyone is.
-- **Your window.** Priya's advice: arriving without attachment to past decisions is an advantage that wears off in the first month.
-
-## Open questions to resolve
-1. Was the 4.2 ranking change meant to apply to responders who have been declining? (Marcus, Wen Li)
-2. What do the real weekly acceptance numbers show since 12 Aug, compared with earlier Augusts? (Ravi)
-3. Which Q3 items are still commitments? (Helen)
-4. Missed pings and turned-down pings are recorded separately in the glossary, but both lower the acceptance score in code. Intended? (Wen Li)
+## Notes
+- The 90→60s cut and the weight change shipped together, so for any drop we can't tell yet which caused it. Candidates 2 and 3 need to be separated in the data.
+- Tuning values in `config.py` should not change without telling the engineering manager.
+- Responder identities are never stored, and nothing here should try to find them.
