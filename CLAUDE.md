@@ -26,4 +26,20 @@ certification. Everything in it is a fictional teaching scenario.
 
 ## Working context
 
-_You'll fill this in during Module 1._
+**Role:** New PM on Rook Dispatch, inheriting from Priya (left 21 Aug 2026).
+
+**Current task:** Work out what went wrong after Release 4.2 (12 Aug 2026). Investigation only. Success is a set of candidate causes, each with evidence for or against it. Not time-boxed. Plan: `00-rook/company/notes/dispatch-pm-onboarding-plan.md`.
+
+**Audience:** The wider Dispatch team. Write neutrally: list every explanation as a candidate, don't attribute opinions to named people.
+
+**What 4.2 changed:** Ranking weights (proximity 0.45→0.60, recent acceptance 0.40→0.25) and ping wait 90s→60s, in the same release. Capability weight unchanged at 0.15. Console filter persistence and three defect fixes also shipped.
+
+**How ranking works:** Score = 0.60 × proximity + 0.25 × recent acceptance + 0.15 × capability. A decline costs 0.12, an accept earns 0.08, and a missed ping counts as a decline. The acceptance score never fades. Written up in `00-rook/company/notes/how-dispatch-decides-who-gets-pinged.md`.
+
+**Sources:** Rook wiki (Releases, Q3 roadmap, Glossary, Team directory, 4.2 comments), Rook database (callouts, pings, responders, handlers, support_tickets, travel_times; data covers 29 Jun–7 Sep 2026), `00-rook/code/dispatch-routing`, Priya's handover.
+
+**Roles in wiki comments:** Engineering manager = Marcus Oyelaran. Staff engineer = Wen Li. Support lead = Nadia Hoffmann. Product designer = Sofia Marino. Director of Product = Helen Achebe. Data analyst = Ravi Menon.
+
+**Open questions:** Whether the ranking change was meant to apply to responders who decline (asked 14 Aug, no answer on the page). Real weekly acceptance numbers since 4.2 (not yet seen). Whether Availability Confidence, marked Committed for 4.2, shipped.
+
+**Rules:** Tell the engineering manager before changing values in `config.py`. Tell the Supply team before changing the availability record's shape. Never try to identify responders.
