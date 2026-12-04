@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rook Dispatch: tickets and pings after 4.2</title>
+<style>
+:root{--bg:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--muted:#898781;--line:#e1e0d9}
+@media (prefers-color-scheme:dark){:root{--bg:#151515;--ink:#f0efec;--ink2:#c3c2b7;--muted:#898781;--line:#2c2c2a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:24px;font-weight:500;margin:0 0 4px}
+h2{font-size:18px;font-weight:500;margin:40px 0 4px}
+p{margin:0 0 8px}
+.sub{color:var(--ink2);font-size:14px}
+.note{color:var(--muted);font-size:12px;margin:8px 0 0}
+.lg{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0;font-size:12px;color:var(--ink2)}
+.lg span{display:flex;align-items:center;gap:6px}
+.lg i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.cw{position:relative;width:100%;height:300px}
+section{border-top:1px solid var(--line);padding-top:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>Tickets and pings after release 4.2</h1>
+<p class="sub">Rook Dispatch · data from the Rook database, 29 Jun to 7 Sep 2026 · release 4.2 shipped 12 Aug · draft, not reviewed by engineering. Weeks start Monday.</p>
+
+<section>
+<h2>A. Support tickets per week, by theme</h2>
+<p class="sub">Weekly tickets stay at 5–9 until the week of 10 Aug, then rise to 21–32.</p>
+<div class="lg"><span><i style="background:#eb6834"></i>Gone before answering (15)</span><span><i style="background:#2a78d6"></i>Quiet, far fewer pings (30)</span><span><i style="background:#b4b2a9"></i>All other tickets (110)</span></div>
+<div class="cw"><canvas id="cA" role="img" aria-label="Stacked bars of weekly support tickets by theme. Totals: 7, 8, 9, 5, 9, 8, 21, 27, 32, 25, 4.">Weekly tickets: 7, 8, 9, 5, 9, 8, 21, 27, 32, 25, 4.</canvas></div>
+<p class="note">The week of 7 Sep is partial (data ends 7 Sep). "Gone" includes the two "first ping in days, then missed" tickets. Themes come from reading every ticket body.</p>
+</section>
+
+<section>
+<h2>B. Outcome of each ping, share of all pings per week</h2>
+<p class="sub">Missed pings go from 1–3% a week to 21%, then ease to 13%. Taken falls from about 77% to 54%, then recovers to 73%.</p>
+<div class="lg"><span><i style="background:#2a78d6"></i>Taken</span><span><i style="background:#b4b2a9"></i>Turned down</span><span><i style="background:#eb6834"></i>Missed</span></div>
+<div class="cw"><canvas id="cB" role="img" aria-label="Stacked bars of ping outcomes by week as a share of pings. Missed: 1.7, 2.4, 3.4, 2.8, 2.4, 1.2, 21.5, 17.7, 14.8, 12.7 percent.">Missed share by week: 1.7, 2.4, 3.4, 2.8, 2.4, 1.2, 21.5, 17.7, 14.8, 12.7 percent.</canvas></div>
+<p class="note">Total pings stayed at about 158–177 a week. The pings table ends 6 Sep.</p>
+</section>
+
+<section>
+<h2>C. Seconds between one ping and the next for the same callout</h2>
+<p class="sub">After a missed ping the next ping goes out about 62 seconds later, down from about 92. After a turned-down ping nothing changed.</p>
+<div class="lg"><span><i style="background:#b4b2a9"></i>Before 12 Aug</span><span><i style="background:#2a78d6"></i>From 12 Aug</span></div>
+<div class="cw" style="height:200px"><canvas id="cC" role="img" aria-label="Average seconds before the next ping. After a missed ping: 92 before 12 August, 62 after. After a turned-down ping: 22 before, 22 after.">After a missed ping 92 then 62 seconds. After a turned-down ping 22 then 22 seconds.</canvas></div>
+<p class="note">Gaps counted: after a missed ping 22 before and 87 after; after a turned-down ping 184 before and 84 after.</p>
+</section>
+
+<section>
+<h2>D. Pings per week for the four quietest responders</h2>
+<p class="sub">Farlight and The Undertow go from about 12 a week to 1 or 0. Corporal Ashgrove falls from 10 to 7 and Halfmoon from 11 to 8.</p>
+<div class="lg"><span><i style="background:#2a78d6"></i>Farlight (solid)</span><span><i style="background:#eb6834"></i>The Undertow (dashed)</span><span><i style="background:#1baf7a"></i>Corporal Ashgrove (dotted)</span><span><i style="background:#e87ba4"></i>Halfmoon (dash-dot)</span></div>
+<div class="cw"><canvas id="cD" role="img" aria-label="Weekly pings for four responders. Farlight 12,12,11,12,13,12,10,3,1,0. The Undertow 12,11,12,13,12,12,11,4,1,1. Corporal Ashgrove 10,11,10,9,10,10,10,8,7,7. Halfmoon 11,10,11,12,11,11,11,9,8,8.">Weekly pings for four responders.</canvas></div>
+</section>
+
+<section>
+<h2>E. Share of all pings going to the busiest responders</h2>
+<p class="sub">The top five responders' share rises from about 39% to 58%, and the top three from about 24% to 37%.</p>
+<div class="lg"><span><i style="background:#2a78d6"></i>Top 5 responders (solid)</span><span><i style="background:#eb6834"></i>Top 3 responders (dashed)</span></div>
+<div class="cw"><canvas id="cE" role="img" aria-label="Share of weekly pings to the top 3 and top 5 responders. Top 5: 39.0, 38.2, 38.5, 40.3, 39.4, 39.0, 39.5, 50.0, 55.6, 57.6 percent.">Top 5 share by week.</canvas></div>
+<p class="note">Fifteen or sixteen responders were pinged each week, so the shift is about who gets the pings, not how many are pinged. The data holds no ranks or scores, so this chart doesn't show why.</p>
+</section>
+
+<section>
+<h2>F. Who filed what, and when</h2>
+<p class="sub">Gone-before-answering tickets come from 11 different handlers. Quiet tickets come from four.</p>
+<div class="lg">
+<span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><polygon points="6,1 11,11 1,11" fill="#eb6834"/></svg>Gone before answering (15)</span>
+<span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="#2a78d6"/></svg>Quiet, far fewer pings (30)</span>
+<span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3.5" fill="none" stroke="#898781" stroke-width="1.5"/></svg>Other topics (110)</span>
+</div>
+<div class="cw" style="height:470px"><canvas id="cF" role="img" aria-label="Timeline of 155 tickets by handler and date. Quiet tickets come only from Linda Pruitt, Desmond Okafor, Yusuf Demir and Simone Fischer, starting 17 August. Gone tickets come from 11 handlers starting 12 August.">One mark per ticket, one row per handler.</canvas></div>
+<p class="note">The responder in brackets is the one named on that handler's tickets. Mr. Ambrose filed one ticket, about Captain Vantage.</p>
+</section>
+
+<p class="note" style="margin-top:40px">What these charts can't show: why the changes happened. The 60-second ping wait and the new ranking weights shipped together on 12 Aug, and the database has no ranks, scores or response times. Chart sources: support_tickets and pings tables.</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const dark=matchMedia('(prefers-color-scheme: dark)').matches;
+const ink=dark?'#c3c2b7':'#52514e',muted='#898781',grid=dark?'#2c2c2a':'#e1e0d9';
+const L=['29 Jun','6 Jul','13 Jul','20 Jul','27 Jul','3 Aug','10 Aug','17 Aug','24 Aug','31 Aug'];
+const xs={grid:{display:false},ticks:{color:muted,autoSkip:false,maxRotation:0,font:{size:11}}};
+const ys=(t,o={})=>Object.assign({beginAtZero:true,ticks:{color:muted},grid:{color:grid},border:{display:false},title:{display:true,text:t,color:muted}},o);
+const base={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},layout:{padding:{top:6}}};
+const relAt=i=>({id:'rel',afterDatasetsDraw(c){const x=c.getDatasetMeta(0).data[i].x,a=c.chartArea,g=c.ctx;g.save();g.setLineDash([4,4]);g.strokeStyle=ink;g.beginPath();g.moveTo(x,a.top+16);g.lineTo(x,a.bottom);g.stroke();g.setLineDash([]);g.fillStyle=ink;g.font='12px sans-serif';g.textAlign='right';g.fillText('4.2 ships 12 Aug',x-6,a.top+10);g.restore();}});
+const rel=relAt(6);
+
+const LA=L.concat(['7 Sep']);
+const gone=[0,0,0,0,0,0,7,3,3,2,0],quiet=[0,0,0,0,0,0,0,8,12,8,2],other=[7,8,9,5,9,8,14,16,17,15,2];
+new Chart(cA,{type:'bar',plugins:[rel,{id:'tot',afterDatasetsDraw(c){const g=c.ctx;g.save();g.fillStyle=ink;g.font='500 12px sans-serif';g.textAlign='center';LA.forEach((_,i)=>{const t=gone[i]+quiet[i]+other[i],m=c.getDatasetMeta(2).data[i];g.fillText(t,m.x,m.y-6);});g.restore();}}],
+data:{labels:LA,datasets:[
+{label:'Gone before answering',data:gone,backgroundColor:'#eb6834',stack:'s'},
+{label:'Quiet, far fewer pings',data:quiet,backgroundColor:'#2a78d6',stack:'s'},
+{label:'All other tickets',data:other,backgroundColor:'#b4b2a9',stack:'s',borderRadius:{topLeft:4,topRight:4},borderSkipped:'bottom'}]},
+options:Object.assign({},base,{plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},scales:{x:Object.assign({stacked:true},xs),y:ys('Tickets per week',{stacked:true,max:36})}})});
+
+const taken=[132,131,133,132,132,134,96,104,108,120],td=[37,35,35,39,34,36,43,26,30,24],ms=[3,4,6,5,4,2,38,28,24,21],tot=[172,170,174,176,170,172,177,158,162,165];
+const pc=a=>a.map((v,i)=>Math.round(1000*v/tot[i])/10);
+new Chart(cB,{type:'bar',plugins:[rel],data:{labels:L,datasets:[
+{label:'Taken',data:pc(taken),backgroundColor:'#2a78d6',stack:'s'},
+{label:'Turned down',data:pc(td),backgroundColor:'#b4b2a9',stack:'s'},
+{label:'Missed',data:pc(ms),backgroundColor:'#eb6834',stack:'s',borderRadius:{topLeft:4,topRight:4},borderSkipped:'bottom'}]},
+options:Object.assign({},base,{plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,callbacks:{label:c=>c.dataset.label+': '+c.parsed.y+'%'}}},scales:{x:Object.assign({stacked:true},xs),y:ys('% of pings',{stacked:true,max:100})}})});
+
+new Chart(cC,{type:'bar',data:{labels:['After a missed ping','After a turned-down ping'],datasets:[
+{label:'Before 12 Aug',data:[92,22.5],backgroundColor:'#b4b2a9',borderRadius:4},
+{label:'From 12 Aug',data:[62,22.4],backgroundColor:'#2a78d6',borderRadius:4}]},
+options:Object.assign({},base,{indexAxis:'y',scales:{x:ys('Average seconds',{max:100}),y:{grid:{display:false},ticks:{color:ink}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.x+' s'}}}}),
+plugins:[{id:'v',afterDatasetsDraw(c){const g=c.ctx;g.save();g.fillStyle=ink;g.font='500 12px sans-serif';g.textBaseline='middle';c.data.datasets.forEach((d,i)=>c.getDatasetMeta(i).data.forEach((b,j)=>g.fillText(Math.round(d.data[j])+' s',b.x+6,b.y)));g.restore();}}]});
+
+const ln=(l,d,c,dash)=>({label:l,data:d,borderColor:c,backgroundColor:c,borderWidth:2,borderDash:dash,pointRadius:3,pointBackgroundColor:c,tension:0});
+new Chart(cD,{type:'line',plugins:[rel],data:{labels:L,datasets:[
+ln('Farlight',[12,12,11,12,13,12,10,3,1,0],'#2a78d6',[]),
+ln('The Undertow',[12,11,12,13,12,12,11,4,1,1],'#eb6834',[6,4]),
+ln('Corporal Ashgrove',[10,11,10,9,10,10,10,8,7,7],'#1baf7a',[2,3]),
+ln('Halfmoon',[11,10,11,12,11,11,11,9,8,8],'#e87ba4',[8,3,2,3])]},
+options:Object.assign({},base,{interaction:{mode:'index',intersect:false},scales:{x:xs,y:ys('Pings per week',{max:15})}})});
+
+new Chart(cE,{type:'line',plugins:[rel],data:{labels:L,datasets:[
+ln('Top 5 responders',[39.0,38.2,38.5,40.3,39.4,39.0,39.5,50.0,55.6,57.6],'#2a78d6',[]),
+ln('Top 3 responders',[24.4,23.5,24.7,25.0,24.1,24.4,25.4,32.3,35.8,37.0],'#eb6834',[6,4])]},
+options:Object.assign({},base,{interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y+'%'}}},scales:{x:xs,y:ys('% of all pings',{max:70})}})});
+
+const H=[
+['Linda Pruitt (Farlight)','0705o 0720o 0728o 0814o 0817q 0819o 0820q 0822q 0823o 0824q 0826q 0828q 0828o 0829g 0830q 0901q 0902o 0903q 0905q'],
+['Desmond Okafor (The Undertow)','0702o 0714o 0718o 0727o 0815o 0819o 0820q 0821o 0822q 0824q 0825o 0826q 0828q 0829o 0830q 0901q 0903q 0904o 0905q 0905g 0907q'],
+['Yusuf Demir (Corporal Ashgrove)','0704o 0715o 0729o 0809o 0818o 0820q 0823q 0825o 0826q 0828o 0830q 0831o 0904q 0904o'],
+['Simone Fischer (Halfmoon)','0708o 0723o 0805o 0814o 0816g 0818o 0823o 0823q 0826q 0828o 0829q 0901o 0903q 0907o 0907q'],
+['Owen Bramwell (Sgt. Falkirk)','0630o 0721o 0807o 0812o 0814g 0814g 0815o 0825o 0825o 0902o 0906o'],
+['Beatrice Calloway (The Drift)','0701o 0714o 0714o 0730o 0804o 0806o 0812g 0813o 0819o 0824o 0827o 0901o 0903o'],
+['Teresa Alvarez (Ironvale)','0706o 0709o 0723o 0801o 0804o 0810o 0811o 0815g 0815o 0816o 0819g 0820o 0829o 0830o 0906o'],
+['Marjorie Sung (Nightwell)','0710o 0715o 0716o 0801o 0814o 0816g 0818o 0821o 0825o 0901g 0902o 0904o'],
+['Farid Haddad (Cindermark)','0711o 0719o 0807o 0809o 0819o 0821o 0822g 0827o 0830g 0830o'],
+['Renata Kovač (Stormwrack)','0704o 0707o 0711o 0724o 0729o 0730o 0816o 0818o 0821g 0822o 0830o 0901o 0905o'],
+['Graham Petrov (The Longcast)','0629o 0706o 0713o 0802o 0813o 0816o 0823o 0825g 0826o 0903o 0907o'],
+['Mr. Ambrose (Captain Vantage)','0813g']];
+const t0=Date.UTC(2026,5,29),day=s=>(Date.UTC(2026,+s.slice(0,2)-1,+s.slice(2,4))-t0)/864e5;
+const S={g:[],q:[],o:[]};
+H.forEach(([n,str],i)=>{const y=H.length-1-i,seen={};str.split(' ').forEach(k=>{const d=day(k),t=k[4];const c=seen[d]=(seen[d]||0)+1;S[t].push({x:d,y:y+(c-1)*0.22-(seen[d]>1?0.11:0)});});});
+const relF={id:'relF',afterDatasetsDraw(c){const x=c.scales.x.getPixelForValue(44),a=c.chartArea,g=c.ctx;g.save();g.setLineDash([4,4]);g.strokeStyle=ink;g.beginPath();g.moveTo(x,a.top+16);g.lineTo(x,a.bottom);g.stroke();g.setLineDash([]);g.fillStyle=ink;g.font='12px sans-serif';g.textAlign='right';g.fillText('4.2 ships 12 Aug',x-6,a.top+10);g.restore();}};
+const mn=['Jun','Jul','Aug','Sep'];
+const lab=v=>{const d=new Date(t0+v*864e5);return d.getUTCDate()+' '+mn[d.getUTCMonth()-5];};
+const ds=(l,d,c,ps,r,fill)=>({label:l,data:d,pointStyle:ps,pointRadius:r,pointHoverRadius:r+2,backgroundColor:fill?c:'transparent',borderColor:c,borderWidth:fill?0:1.5,showLine:false});
+new Chart(cF,{type:'scatter',plugins:[relF],data:{datasets:[
+ds('Other topics',S.o,'#898781','circle',3.5,false),
+ds('Quiet, far fewer pings',S.q,'#2a78d6','circle',5,true),
+ds('Gone before answering',S.g,'#eb6834','triangle',7,true)]},
+options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>{const n=H[H.length-1-Math.round(c.parsed.y)][0].split(' (')[0];return c.dataset.label+': '+n+', '+lab(c.parsed.x);}}}},
+scales:{x:{min:-2,max:72,grid:{color:grid},border:{display:false},ticks:{color:muted,stepSize:7,callback:v=>(v>=0&&v%7===0)?lab(v):'',font:{size:11}}},
+y:{min:-0.6,max:H.length-0.4,grid:{color:grid},border:{display:false},ticks:{color:ink,stepSize:1,callback:v=>Number.isInteger(v)&&H[H.length-1-v]?H[H.length-1-v][0]:'',font:{size:11}}}}}});
+</script>
+</body>
+</html>
