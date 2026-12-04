@@ -78,3 +78,15 @@ push claude.md
 ### 14.
 
 Switch back to the branch
+
+### 15.
+
+merge the branch into main
+
+### 16.
+
+Switch back to the branch
+
+### 17.
+
+what you know about me based on global claude.md file?

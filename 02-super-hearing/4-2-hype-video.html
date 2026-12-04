@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispatch after 4.2: 45-second hype video</title>
+<style>
+html,body{margin:0;height:100%;background:#0b0b10;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,177.78vh);aspect-ratio:16/9;container-type:size;background:radial-gradient(ellipse at 20% 10%,#23234a 0%,#12121c 55%,#0b0b10 100%);color:#f2f1fa;overflow:hidden}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 9cqw;opacity:0;transform:translateY(3cqh);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+.sc.on{opacity:1;transform:none}
+.k{font-size:2.1cqw;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#9b9bf5;margin:0 0 2.2cqh}
+.big{font-size:9.5cqw;font-weight:800;line-height:1;margin:0;letter-spacing:-.02em}
+.huge{font-size:15cqw;font-weight:800;line-height:1;margin:0;letter-spacing:-.03em;color:#fff}
+.hot{color:#ff7a59}
+.sub{font-size:3cqw;line-height:1.3;margin:2.6cqh 0 0;color:#c9c8dc;max-width:78cqw}
+.line{font-size:4.2cqw;font-weight:700;margin:0 0 2.4cqh;opacity:0;transform:translateX(-3cqw);transition:opacity .45s ease,transform .45s ease}
+.on .line{opacity:1;transform:none}
+.on .line:nth-child(2){transition-delay:.7s}.on .line:nth-child(3){transition-delay:1.4s}.on .line:nth-child(4){transition-delay:2.1s}
+#bar{position:absolute;left:0;bottom:0;height:.9cqh;width:0;background:linear-gradient(90deg,#8c8cf0,#ff7a59)}
+#ctl{position:absolute;right:2cqw;top:2cqh;display:flex;gap:1cqw;z-index:5}
+#ctl button,#start button{font:600 1.5cqw system-ui;color:#f2f1fa;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:1cqw;padding:.8cqh 1.4cqw;cursor:pointer}
+#ctl button:hover,#start button:hover{background:rgba(255,255,255,.2)}
+#clock{position:absolute;left:2cqw;bottom:2.4cqh;font-size:1.4cqw;color:#8d8c9c;font-variant-numeric:tabular-nums}
+#note{position:absolute;right:2cqw;bottom:2.4cqh;font-size:1.3cqw;color:#6f6e80}
+#start{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqh;background:rgba(11,11,16,.88)}
+#start .t{font-size:5cqw;font-weight:800}
+#start .s{font-size:1.9cqw;color:#b9b8c6;margin-bottom:1cqh}
+#start button.go{font-size:2.4cqw;padding:1.6cqh 3cqw;background:#8c8cf0;color:#0b0b10;border:none}
+#start button.go:hover{background:#a3a3f7}
+#start button.quiet{font-size:1.4cqw}
+@media (prefers-reduced-motion:reduce){.sc,.line{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage" role="group" aria-label="A 45-second animated summary with sound of what went wrong after Rook Dispatch release 4.2, the three ranked hypotheses and the next steps.">
+<div id="start"><div class="t">Dispatch after 4.2</div><div class="s">45 seconds · music and voiceover</div><button class="go" id="go" type="button">Play with sound</button><button class="quiet" id="silent" type="button">Play without sound</button></div>
+<div id="ctl"><button id="snd" type="button">Sound: on</button><button id="pp" type="button">Pause</button><button id="rp" type="button">Replay</button></div>
+
+<div class="sc" data-s="0" data-e="4"><p class="k">Rook Dispatch</p><h1 class="huge">After 4.2</h1><p class="sub">What went wrong. What we do next.</p></div>
+<div class="sc" data-s="4" data-e="9"><p class="k">12 Aug · Release 4.2 ships</p><h2 class="big">Pings are being<br><span class="hot">missed</span> far more often.</h2></div>
+<div class="sc" data-s="9" data-e="13"><p class="k">Missed pings, every week</p><p class="huge hot">13–21%</p><p class="sub">Up from 1–3% before the release.</p></div>
+<div class="sc" data-s="13" data-e="17"><p class="k">Responders</p><p class="huge">4 of 16</p><p class="sub">dropped from about 12 pings a week to 0 or 1. Ten others got more.</p></div>
+<div class="sc" data-s="17" data-e="21"><p class="k">Support tickets</p><p class="huge"><span class="hot">45</span> <span style="color:#8d8c9c">vs</span> 0</p><p class="sub">tickets about vanishing or quiet pings after 12 Aug, against none before.</p></div>
+<div class="sc" data-s="21" data-e="25"><p class="k">So what happened?</p><h2 class="big">Three bets.<br>Ranked by evidence.</h2></div>
+<div class="sc" data-s="25" data-e="30"><p class="k">Bet 1 · strongest evidence</p><h2 class="big">The 60-second wait.</h2><p class="sub">Cut from 90. Test 90 again. Expect missed pings to fall back toward 1–3%.</p></div>
+<div class="sc" data-s="30" data-e="34"><p class="k">Bet 2 · inferred from the rules</p><h2 class="big">The score that<br>never fades.</h2><p class="sub">Early misses may have locked four responders out. Reset in a test.</p></div>
+<div class="sc" data-s="34" data-e="38"><p class="k">Bet 3 · weakest evidence</p><h2 class="big">Wrong travel times.</h2><p class="sub">About 30 minutes too long for three flying responders. Correct and check.</p></div>
+<div class="sc" data-s="38" data-e="42"><p class="k">What we don't know yet</p><p class="line">No answer times. No stored scores.</p><p class="line">So we go and get them.</p><p class="line hot">Test. Confirm. Talk to responders.</p></div>
+<div class="sc" data-s="42" data-e="45.5"><p class="k">Rook Dispatch · after 4.2</p><h2 class="big">Evidence first.<br><span class="hot">Then the fix.</span></h2></div>
+
+<div id="clock">0:00 / 0:45</div>
+<div id="note">Fictional teaching scenario</div>
+<div id="bar"></div>
+</div>
+<script>
+const TOTAL=45;
+const SAY=[
+"After four point two. What went wrong, and what's next.",
+"On twelve August, release four point two shipped. Pings started going missing.",
+"Missed pings jumped to thirteen to twenty one percent a week.",
+"Four of sixteen responders fell to almost no pings.",
+"Forty five tickets about vanishing or quiet pings. Before the release? Zero.",
+"So what happened? Three bets, ranked by evidence.",
+"Bet one. The sixty second wait. Test ninety again, and expect misses to fall.",
+"Bet two. A score that never fades. Reset it in a test.",
+"Bet three. Wrong travel times for flying responders.",
+"What don't we know? Answer times, and scores. So we go and get them.",
+"Evidence first. Then the fix."];
+const scenes=[...document.querySelectorAll('.sc')],bar=document.getElementById('bar'),clock=document.getElementById('clock');
+const pp=document.getElementById('pp'),rp=document.getElementById('rp'),snd=document.getElementById('snd'),startEl=document.getElementById('start');
+let t=0,last=null,playing=false,started=false,muted=false,lastIdx=-1;
+let ctx=null,music=null,noiseBuf=null;const beatDone=new Set();
+
+function initAudio(){
+  if(ctx)return;
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  ctx=new AC();music=ctx.createGain();music.gain.value=0.28;music.connect(ctx.destination);
+  noiseBuf=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);
+  const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+}
+function env(g,at,a,d,peak){g.gain.setValueAtTime(0.0001,at);g.gain.exponentialRampToValueAtTime(peak,at+a);g.gain.exponentialRampToValueAtTime(0.0001,at+a+d);}
+function kick(at,big){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(big?110:140,at);o.frequency.exponentialRampToValueAtTime(big?32:45,at+(big?.4:.12));env(g,at,.005,big?.6:.18,big?.9:.55);o.connect(g);g.connect(music);o.start(at);o.stop(at+(big?.7:.25));}
+function bass(at,f){const o=ctx.createOscillator(),g=ctx.createGain(),fl=ctx.createBiquadFilter();o.type='sawtooth';o.frequency.value=f;fl.type='lowpass';fl.frequency.value=380;env(g,at,.01,.28,.2);o.connect(fl);fl.connect(g);g.connect(music);o.start(at);o.stop(at+.35);}
+function hat(at){const s=ctx.createBufferSource(),g=ctx.createGain(),f=ctx.createBiquadFilter();s.buffer=noiseBuf;f.type='highpass';f.frequency.value=7000;env(g,at,.002,.05,.14);s.connect(f);f.connect(g);g.connect(music);s.start(at);s.stop(at+.1);}
+function whoosh(at){const s=ctx.createBufferSource(),g=ctx.createGain(),f=ctx.createBiquadFilter();s.buffer=noiseBuf;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(400,at);f.frequency.exponentialRampToValueAtTime(3500,at+.45);env(g,at,.12,.35,.35);s.connect(f);f.connect(g);g.connect(music);s.start(at);s.stop(at+.6);}
+function scheduleMusic(){
+  if(!ctx||!playing||muted||ctx.state!=='running')return;
+  for(let b=Math.floor(t*2);b/2<t+0.25;b++){
+    if(b<0||beatDone.has(b)||b/2>=TOTAL)continue;beatDone.add(b);
+    const at=ctx.currentTime+Math.max(0,b/2-t);
+    kick(at,b===84);hat(at+.25);
+    if(b%2===0)bass(at,[55,43.65,65.41,49][Math.floor(b/8)%4]);
+  }
+}
+setInterval(scheduleMusic,100);
+
+function pickVoice(){
+  const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+  return vs.find(v=>/natural|neural|google|samantha|aria|guy|jenny/i.test(v.name))||vs.find(v=>/en-US/i.test(v.lang))||vs[0]||null;
+}
+function say(text){
+  if(muted||!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.rate=1.1;u.pitch=1;u.volume=1;
+  const v=pickVoice();if(v)u.voice=v;
+  speechSynthesis.speak(u);
+}
+function currentIdx(){return scenes.findIndex(s=>t>=+s.dataset.s&&t<+s.dataset.e);}
+
+function render(){
+  scenes.forEach((s,i)=>{const on=t>=+s.dataset.s&&t<+s.dataset.e;if(on!==s.classList.contains('on'))s.classList.toggle('on',on);});
+  bar.style.width=Math.min(100,t/TOTAL*100)+'%';
+  clock.textContent='0:'+String(Math.min(TOTAL,Math.floor(t))).padStart(2,'0')+' / 0:45';
+  if(playing){
+    const i=currentIdx();
+    if(i!==lastIdx&&i>=0){lastIdx=i;if(!muted){say(SAY[i]);if(ctx&&ctx.state==='running')whoosh(ctx.currentTime);}}
+  }
+}
+function tick(now){
+  if(last===null)last=now;
+  if(playing){t+=(now-last)/1000;if(t>=TOTAL){t=TOTAL;playing=false;pp.textContent='Play';}}
+  last=now;render();requestAnimationFrame(tick);
+}
+function setPlaying(p){
+  playing=p;pp.textContent=p?'Pause':'Play';
+  if(ctx){p&&!muted?ctx.resume():ctx.suspend();}
+  if('speechSynthesis' in window){p?speechSynthesis.resume():speechSynthesis.pause();}
+}
+function restart(){
+  t=0;lastIdx=-1;beatDone.clear();
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  if(ctx&&!muted)ctx.resume();
+  playing=true;pp.textContent='Pause';
+}
+function begin(withSound){
+  started=true;startEl.style.display='none';muted=!withSound;
+  if(withSound){initAudio();if(ctx)ctx.resume();}
+  snd.textContent='Sound: '+(muted?'off':'on');
+  restart();
+}
+document.getElementById('go').onclick=()=>begin(true);
+document.getElementById('silent').onclick=()=>begin(false);
+pp.onclick=()=>{if(!started)return;if(t>=TOTAL){restart();return;}setPlaying(!playing);};
+rp.onclick=()=>{if(started)restart();};
+snd.onclick=()=>{
+  if(!started)return;
+  muted=!muted;snd.textContent='Sound: '+(muted?'off':'on');
+  if(muted){if('speechSynthesis' in window)speechSynthesis.cancel();if(ctx)ctx.suspend();}
+  else{initAudio();if(ctx&&playing)ctx.resume();lastIdx=-1;}
+};
+document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();pp.click();}if(e.code==='KeyR')rp.click();if(e.code==='KeyM')snd.click();});
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
