@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispatch after 4.2: what went wrong and what we do about it</title>
+<style>
+:root{--bg:#17171b;--card:#1f1f25;--line:#2c2c34;--ink:#ecebf2;--ink2:#b9b8c6;--muted:#8d8c9c;--accent:#8c8cf0}
+@media (prefers-color-scheme:light){:root{--bg:#fbfbfd;--card:#f1f1f6;--line:#dcdce6;--ink:#17171b;--ink2:#46455a;--muted:#75748a;--accent:#4a4ad0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1000px;margin:0 auto;padding:40px 32px 32px}
+h1{font-size:24px;font-weight:600;margin:0 0 4px}
+.meta{color:var(--muted);font-size:13px;margin:0 0 28px}
+h2{font-size:18px;font-weight:600;margin:0 0 10px;display:flex;gap:8px;align-items:baseline}
+h2 b{color:var(--accent);font-weight:600}
+p{margin:0}
+section{margin:0 0 30px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.stat{border-top:1px solid var(--line);padding-top:10px}
+.stat .n{font-size:28px;font-weight:600;line-height:1.1;color:var(--ink)}
+.stat .t{color:var(--ink2);font-size:14px;margin-top:4px}
+.bets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.bet{background:var(--card);border-radius:10px;padding:16px 18px}
+.bet .l{font-size:12px;font-weight:600;color:var(--accent);margin:0 0 8px;letter-spacing:.01em}
+.bet p{color:var(--ink);font-size:14.5px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.two p{color:var(--ink2)}
+.step{margin:0 0 10px}
+.step b{color:var(--accent);font-weight:600}
+footer{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;color:var(--muted);font-size:12.5px}
+@media (max-width:760px){.stats,.bets,.two{grid-template-columns:1fr}.two{gap:24px}main{padding:24px 18px}}
+@media print{body{background:#fff;color:#000;font-size:11px}main{padding:0}.bet{background:#f3f3f7}}
+</style>
+</head>
+<body>
+<main>
+<h1>Dispatch after 4.2: what went wrong and what we do about it</h1>
+<p class="meta">Rook Dispatch · draft for the Dispatch team · not reviewed by engineering</p>
+
+<section>
+<h2><b>1</b> Problem</h2>
+<p>Since 4.2 shipped on 12 Aug, pings are being missed far more often. Four responders now get almost no pings while ten others get more. Support tickets have tripled.</p>
+</section>
+
+<section>
+<h2><b>2</b> How we know</h2>
+<div class="stats">
+<div class="stat"><div class="n">13–21%</div><div class="t">of pings missed each week since 12 Aug, up from 1–3%.</div></div>
+<div class="stat"><div class="n">4 of 16</div><div class="t">responders fell from about 12 pings a week to 0 or 1.</div></div>
+<div class="stat"><div class="n">45 vs 0</div><div class="t">tickets about vanishing or quiet pings after 12 Aug, against none before.</div></div>
+</div>
+</section>
+
+<section>
+<h2><b>3</b> What we want to do: our hypotheses, ranked by strength of evidence</h2>
+<div class="bets">
+<div class="bet"><p class="l">Bet 1 · strongest evidence · test now</p><p>We believe cutting the ping wait from 90 to 60 seconds is making responders miss pings they used to answer; if we test the 90-second wait again, we expect missed pings to fall back toward 1–3% a week.</p></div>
+<div class="bet"><p class="l">Bet 2 · inferred from the rules · confirm first</p><p>We believe a miss costs more score than a taken ping earns and the score never fades, so early misses locked four responders out; if we reset their scores in a test, we expect them to move back toward 11–14 pings a week.</p></div>
+<div class="bet"><p class="l">Bet 3 · weakest evidence · confirm first</p><p>We believe wrong travel-time estimates (about 30 minutes too long for three flying responders) skew who gets asked now that distance counts for 60% of rank; if we correct them, we expect those three to be asked more often near where they are.</p></div>
+</div>
+</section>
+
+<div class="two">
+<section>
+<h2><b>4</b> Gaps in our hypotheses</h2>
+<p>We have no ping answer times or stored scores, so we cannot yet prove the 60-second wait caused the misses, and the score story is our reading of the ranking rules. The wait and the ranking change shipped together, and we have only six weeks of baseline and four handler interviews. We have not heard from responders directly.</p>
+</section>
+<section>
+<h2><b>5</b> Next steps</h2>
+<p class="step"><b>Now:</b> the engineering manager and staff engineer test the 90-second wait on a small share of callouts, while the data analyst tracks missed pings and pings per responder each week.</p>
+<p class="step"><b>In parallel:</b> the staff engineer confirms whether a score can recover after misses, and the data analyst pulls answer times and prior-year Augusts. Design and support talk to responders directly, starting with the four.</p>
+</section>
+</div>
+
+<footer>Numbers come from the Rook ping data (1,696 pings, 29 Jun to 6 Sep 2026), 155 support tickets and four handler interviews. Rook Industries is a fictional teaching scenario.</footer>
+</main>
+</body>
+</html>
