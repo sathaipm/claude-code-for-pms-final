@@ -17,9 +17,32 @@ It then saves your work to GitHub.
 
 ### 1.
 
+starting class 3
+
 ### 2.
 
+If I needed to put together a 2 sentence pitch on what the data is telling us to interview, support tickets, pings what could we able to glean from it
+
 ### 3.
+
+give 2 more versions of the pitch.. come up with different angle of view
+
+### 4.
+
+Spin multiple agents to create each responder compared to others.  The exercise to shed some lights on what happened and next course of viable solution
+
+### 5.
+
+How would it visualize it for a stakeholder agnostic
+
+### 6.
+
+create narrative chart All sixteen, side by side
+using similar formats like above
+
+### 7.
+
+switch back to branch again
 
 ---
 

@@ -16,15 +16,29 @@ It then saves your work to GitHub.
 
 ### 1.
 
+start module 4
+
 ### 2.
 
+read the code base
+
 ### 3.
+
+Now you read the code base, find the gaps in the code based on the hypothesis
+
+### 4.
+
+stack rank hypothesis based on the evidences, data avialable, gap analysis, etc
+
+### 5.
+
+merge it
 
 ---
 
 ## What I found
 
-**Lab A, the code:** Our theory for what is happening to responders is ___, because ___.
+**Lab A, the code:** Our theory for what is happening to responders is that missed pings push them down the list and they can't get back up, because a miss costs the same as a no, the score never fades, and only a yes to a new ping can raise it.
 
 **Lab B, Marcus's question:** Our answer to Marcus is ___, because ___.
 
