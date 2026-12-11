@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All sixteen responders, side by side: Dispatch after 4.2</title>
+<style>
+:root{--bg:#f6f6f4;--card:#fff;--line:#e4e4e0;--ink:#1c1c1a;--ink2:#55554f;--muted:#8a8a82;--accent:#d4561f;--tint:#fbeae3;--gain:#12907f;--miss:#2f4fd8;--taken:#c9cdd3;--down:#6b7078;--flight:#3b49c9;--track:#e9e9e5}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--card:#1e1e1c;--line:#32322f;--ink:#efefeb;--ink2:#b5b5ad;--muted:#85857d;--accent:#ee7a47;--tint:#33231c;--gain:#35c2ae;--miss:#6f86ff;--taken:#51555c;--down:#9aa0a8;--flight:#8d98ff;--track:#2c2c2a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1260px;margin:0 auto;padding:36px 24px 48px}
+h1{font-size:26px;font-weight:600;margin:0 0 6px}
+.lede{font-size:16px;color:var(--ink2);max-width:880px;margin:0 0 6px}
+.sub{font-size:13px;color:var(--muted);margin:0 0 22px}
+.key{display:flex;flex-wrap:wrap;gap:18px;font-size:12.5px;color:var(--ink2);margin:0 0 12px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.grid{min-width:1180px}
+.row{display:grid;grid-template-columns:190px 190px 190px 190px 190px 110px minmax(170px,1fr);align-items:center;padding:10px 16px;border-top:1px solid var(--line);gap:10px;color:inherit;text-decoration:none}
+.row.head{border-top:0;font-size:13px;color:var(--ink2);font-weight:500;padding:14px 16px}
+a.row:hover{background:var(--track)}
+.row.hot{background:var(--tint)}
+.nm{font-weight:600;font-size:14.5px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:6px;vertical-align:1px}
+.loc{font-size:12.5px;color:var(--muted)}
+.cell{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink2);white-space:nowrap}
+.trv{text-align:right;line-height:1.3}
+.trv b{display:block;font-size:15px;font-weight:600;color:var(--muted)}
+.trv.big b{color:var(--flight)}
+.trv span{font-size:12px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:11.5px;color:var(--ink2)}
+.tag.fl{border-color:var(--flight);color:var(--flight);font-weight:600}
+h2{font-size:20px;font-weight:600;margin:40px 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:0 0 20px;scroll-margin-top:12px}
+.card h3{font-size:24px;font-weight:600;margin:0 0 6px}
+.card p{margin:0 0 10px;font-size:15px;line-height:1.65;max-width:900px}
+.card p.lead{color:var(--ink)}
+.card p.story{color:var(--ink2)}
+.panels{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;margin-top:14px}
+.panel{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.panel h4{margin:0 0 4px;font-size:15px;font-weight:600}
+.panel .cap{font-size:12.5px;color:var(--muted);margin:0 0 8px}
+.lg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--ink2);margin:0 0 6px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.st{margin:0 0 12px}
+.st .l{font-size:12.5px;color:var(--ink2);margin:0 0 3px}
+.st .t{display:grid;grid-template-columns:1fr 48px;align-items:center;gap:8px}
+.st .tr{position:relative;height:16px}
+.st .tr:before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--track);border-radius:1px}
+.st .d{position:absolute;top:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--taken)}
+.st .d.me{top:1px;width:14px;height:14px;margin-left:-7px;background:var(--accent);z-index:2}
+.st .v{text-align:right;font-weight:600;font-size:14px}
+.foot{font-size:12.5px;color:var(--muted);margin:28px 0 0;max-width:980px;line-height:1.6}
+@media (max-width:860px){.panels{grid-template-columns:1fr}main{padding:24px 14px}}
+</style>
+</head>
+<body>
+<main>
+<h1>All sixteen, side by side</h1>
+<p class="lede">The four responders whose rebuilt score hit zero are the four whose pings stopped. Their pings moved to nearby responders, who gained. Nobody else's rebuilt score ended below 0.72.</p>
+<p class="sub">Rook Dispatch · ping data 29 Jun – 6 Sep 2026 · Release 4.2 on 12 Aug · rebuilt scores are a simulation, not stored system values · draft for the Dispatch team</p>
+<div class="key">
+<span><i style="background:var(--accent)"></i>Fewer pings after 12 Aug</span>
+<span><i style="background:var(--gain)"></i>More pings</span>
+<span><i style="background:#b8bcc3"></i>Before 12 Aug</span>
+<span><i style="background:var(--tint);border:1px solid var(--accent)"></i>Rows shaded: the four that nearly stopped getting pings</span>
+</div>
+<div class="wrap"><div class="grid" id="tbl"></div></div>
+<h2>Each responder, in the same order</h2>
+<p class="sub">Click a row above to jump to its card. Weekly charts use the same scale on every card, so heights compare directly.</p>
+<div id="cards"></div>
+<p class="foot"><b>How to read this.</b> Pings a week: before = average of the six weeks to 9 Aug; after = the week of 31 Aug – 6 Sep. Missed % = share of pings missed before vs after 12 Aug. Rebuilt score = replayed from each responder's ping log with the 4.2 rules: starts at 0.5 on 29 Jun, +0.08 for each ping taken, −0.12 for each ping turned down or missed, kept between 0 and 1, never fades; first number is the score just before 12 Aug, second is the last week of data. The system does not store scores, so treat this as an estimate. First in usual area = share of callouts in the responder's home area where that responder was pinged first, before vs after 12 Aug. Travel estimate = the system's average estimate across the 15 areas minus the real average. The week of 10 Aug includes two days before the release. Cover names only; handler names come from the responders table.</p>
+</main>
+<script>
+const wl=["29 Jun","6 Jul","13 Jul","20 Jul","27 Jul","3 Aug","10 Aug","17 Aug","24 Aug","31 Aug"];
+const D={
+"Vesper":{a:"Old Town",h:"Aunt Dot",c:"flight, de-escalation, hazmat-tolerant",est:38.0,act:6.3,wkb:13.8,nb:86,mb:3,na:17,ma:9,tb:70,lb:72,fb:61,la:38,fa:5,rel:.96,w:[[11,3,0,.88],[10,2,1,1],[13,1,1,1],[11,3,0,1],[11,1,1,.88],[12,2,0,.96],[6,2,4,.68],[1,1,3,.28],[0,1,1,.04],[0,0,1,0]]},
+"Farlight":{a:"Uptown",h:"Linda Pruitt",c:"cold-weather, hazmat-tolerant, de-escalation",est:27.8,act:27.3,wkb:12.0,nb:75,mb:3,na:11,ma:7,tb:55,lb:59,fb:44,la:31,fa:4,rel:.84,w:[[9,3,0,.86],[9,3,0,1],[8,2,1,1],[9,2,1,1],[10,3,0,1],[8,3,1,.8],[4,2,4,.4],[0,1,2,.04],[0,0,1,0],[0,0,0,0]]},
+"The Undertow":{a:"Harborside",h:"Desmond Okafor",c:"aquatic, hazmat-tolerant, structural-entry",est:40.4,act:39.6,wkb:12.0,nb:75,mb:1,na:14,ma:9,tb:58,lb:63,fb:50,la:32,fa:8,rel:.88,w:[[9,3,0,.86],[9,2,0,1],[9,2,1,1],[10,3,0,.96],[10,2,0,.92],[9,3,0,1],[4,2,5,.32],[1,1,2,.04],[0,0,1,0],[0,0,1,0]]},
+"Meteor Mite":{a:"Eastgate",h:"Kip",c:"crowd-management, de-escalation, hazmat-tolerant",est:32.6,act:32.7,wkb:11.2,nb:70,mb:2,na:14,ma:8,tb:48,lb:118,fb:43,la:57,fa:6,rel:1,w:[[7,4,0,.58],[9,3,0,.88],[6,4,0,.76],[7,3,1,.84],[9,2,1,.88],[8,3,0,1],[4,2,4,.56],[1,1,2,.28],[0,1,1,.04],[0,0,1,0]]},
+"Corporal Ashgrove":{a:"Northfield",h:"Yusuf Demir",c:"structural-entry, cold-weather, de-escalation, crowd-management",est:33.8,act:33.2,wkb:10.0,nb:63,mb:1,na:29,ma:4,tb:49,lb:52,fb:41,la:21,fa:13,rel:.88,w:[[8,2,0,.9],[9,2,0,1],[7,2,1,.88],[7,2,0,1],[8,2,0,.96],[8,2,0,1],[6,3,1,.8],[5,2,1,.84],[5,1,1,.96],[5,1,1,1]]},
+"Halfmoon":{a:"Westbury",h:"Simone Fischer",c:"aquatic, hazmat-tolerant, crowd-management",est:36.2,act:37.1,wkb:11.0,nb:69,mb:0,na:33,ma:5,tb:50,lb:56,fb:46,la:23,fa:18,rel:.88,w:[[8,3,0,.76],[7,3,0,.92],[8,3,0,.88],[8,4,0,.92],[9,2,0,.88],[8,3,0,.96],[6,3,2,.72],[5,2,2,.64],[5,2,1,.68],[7,1,0,1]]},
+"The Drift":{a:"Greenway",h:"Beatrice Calloway",c:"de-escalation, aquatic, hazmat-tolerant",est:47.6,act:47.7,wkb:6.2,nb:39,mb:1,na:28,ma:5,tb:33,lb:36,fb:28,la:16,fa:10,rel:1,w:[[5,1,0,.78],[5,1,0,1],[6,1,0,1],[5,1,0,1],[5,1,0,.88],[5,0,1,1],[4,1,2,.8],[5,1,1,.88],[6,1,1,.84],[5,2,1,.84]]},
+"The Longcast":{a:"Lakeshore",h:"Graham Petrov",c:"aquatic, cold-weather, de-escalation",est:38.6,act:38.1,wkb:7.2,nb:45,mb:1,na:32,ma:5,tb:34,lb:35,fb:28,la:19,fa:14,rel:1,w:[[5,2,0,.66],[5,1,1,.82],[7,1,0,.96],[5,2,0,.88],[5,2,0,.88],[5,2,0,1],[5,2,1,.72],[6,1,1,.96],[5,2,2,.88],[7,1,1,.96]]},
+"Sgt. Bulwark":{a:"Foundry Row",h:"Halloran",c:"structural-entry, crowd-management, hazmat-tolerant, cold-weather",est:30.2,act:30.0,wkb:9.0,nb:57,mb:0,na:39,ma:7,tb:43,lb:44,fb:34,la:22,fa:15,rel:.8,w:[[7,2,0,.82],[7,2,0,1],[8,2,0,1],[7,2,0,1],[5,3,0,1],[7,2,0,.76],[5,3,2,.56],[8,1,1,.96],[7,2,2,1],[8,1,2,1]]},
+"Cindermark":{a:"Mill District",h:"Farid Haddad",c:"hazmat-tolerant, structural-entry, cold-weather",est:30.8,act:30.8,wkb:9.0,nb:57,mb:1,na:42,ma:5,tb:45,lb:46,fb:39,la:22,fa:15,rel:.96,w:[[7,2,0,.82],[8,1,0,.96],[6,1,1,.92],[7,3,0,.88],[7,2,0,.84],[8,1,0,1],[6,3,1,.92],[8,2,1,.8],[8,2,2,.92],[9,2,1,.96]]},
+"Ironvale":{a:"Riverside",h:"Teresa Alvarez",c:"structural-entry, aquatic, de-escalation",est:35.0,act:34.3,wkb:8.0,nb:51,mb:1,na:39,ma:7,tb:39,lb:41,fb:33,la:23,fa:18,rel:1,w:[[6,2,0,.74],[5,3,0,.78],[8,1,0,1],[6,2,0,1],[5,1,1,1],[7,1,0,.96],[5,3,1,.8],[6,2,2,.76],[8,1,2,1],[9,1,2,.72]]},
+"Sgt. Falkirk":{a:"Kingsbridge",h:"Owen Bramwell",c:"flight, structural-entry, aquatic",est:31.4,act:5.2,wkb:10.0,nb:63,mb:2,na:52,ma:8,tb:50,lb:54,fb:42,la:28,fa:24,rel:1,w:[[9,0,1,1],[8,1,1,1],[8,3,0,1],[8,2,0,1],[7,2,0,1],[8,2,0,1],[7,2,2,1],[9,2,2,.88],[11,2,2,1],[11,3,2,.76]]},
+"Captain Vantage":{a:"Hillcrest",h:"Mr. Ambrose",c:"structural-entry, crowd-management, de-escalation",est:40.4,act:40.3,wkb:12.0,nb:76,mb:2,na:59,ma:6,tb:56,lb:59,fb:54,la:30,fa:22,rel:.96,w:[[10,2,0,1],[10,2,1,.96],[8,4,0,.92],[7,3,1,1],[9,3,0,.88],[9,3,0,.84],[8,4,1,.88],[11,2,2,.96],[13,3,1,.88],[13,3,2,.92]]},
+"Stormwrack":{a:"Southport",h:"Renata Kovač",c:"aquatic, cold-weather, crowd-management",est:47.6,act:47.5,wkb:13.0,nb:82,mb:0,na:63,ma:9,tb:65,lb:68,fb:60,la:40,fa:33,rel:.88,w:[[10,3,0,.84],[11,2,0,1],[9,3,0,.96],[12,2,0,1],[10,3,0,1],[10,3,0,.96],[8,3,3,.56],[12,2,2,1],[13,3,2,1],[15,2,2,.76]]},
+"The Gale":{a:"Eastgate",h:"Kip",c:"flight, crowd-management, cold-weather",est:32.6,act:5.5,wkb:13.0,nb:82,mb:4,na:69,ma:8,tb:64,lb:118,fb:55,la:57,fa:42,rel:.96,w:[[10,2,1,.84],[9,3,0,1],[10,3,0,.96],[11,2,1,1],[11,1,1,.84],[10,3,0,1],[9,3,3,.84],[12,3,2,1],[14,4,2,1],[16,3,2,.96]]},
+"Nightwell":{a:"Midtown",h:"Marjorie Sung",c:"cold-weather, crowd-management, structural-entry",est:35.0,act:34.5,wkb:15.0,nb:95,mb:3,na:70,ma:8,tb:72,lb:76,fb:49,la:38,fa:21,rel:.96,w:[[11,3,1,.9],[10,4,0,1],[12,2,1,1],[12,3,1,.88],[11,4,0,1],[12,3,0,.96],[9,5,2,.44],[14,2,2,1],[13,5,2,.72],[15,4,2,.88]]}
+};
+const S={
+"Vesper":"Old Town pings now mostly go to Nightwell, Captain Vantage and The Longcast. Flight-tagged: really reaches every area in about 6 minutes, but the system estimates 38. Four misses in release week, then pings faded week by week.",
+"Farlight":"Uptown pings now go to Sgt. Falkirk, Cindermark and Sgt. Bulwark. Four misses in the first seven pings (12–14 Aug), then almost nothing. 16 tickets mention this responder after 12 Aug, 11 about silence or a missed ping. The data can't say whether those early pings were slow answers or never arrived.",
+"The Undertow":"Harborside pings now go to Stormwrack and Ironvale. Five misses in the first seven pings (12–14 Aug) and a normal first week, then about one ping a week. 17 tickets mention this responder after 12 Aug, 11 about silence or a missed ping.",
+"Meteor Mite":"Shares Eastgate with The Gale, which was pinged on 47 of 48 Eastgate callouts from 17 Aug (72 of 112 before). Three misses in a row on 13–14 Aug, then two accepts, then a slow fade. No tickets mention this responder.",
+"Corporal Ashgrove":"Northfield callouts fell about 30% (8.1 to 5.7 a week), which fits the dip. Four misses, spread out and never clustered. Five tickets say far fewer pings. The score recovers, so a lockout doesn't fit this one.",
+"Halfmoon":"Westbury callouts fell about 29% (8.7 to 6.2 a week). No misses before 12 Aug, a first miss the day after release, five in all, spread out. Five tickets describe quiet phones and one a ping that moved on mid-answer.",
+"The Drift":"The farthest-out responder in the system's estimates (about 48 minutes on average) and the quietest before 4.2, yet pings rose. Misses were scattered, never more than two close together.",
+"The Longcast":"Pings rose 25% from a low base, with few home-area callouts. Misses scattered. No pings 26–28 Aug, which is still unexplained.",
+"Sgt. Bulwark":"Seven misses after 12 Aug and pings still rose 22%. No tickets in the whole period. A useful control: many misses, no collapse.",
+"Cindermark":"Pings rose while home-area callouts fell. Part of the gain is Uptown pings (1.0 to 4.3 a week). Two tickets say a ping buzzed, unlocked and was gone.",
+"Ironvale":"The highest miss rate of anyone who kept getting pings, and still up. Riverside demand was flat, so the gain is out-of-area pings, including Harborside (0.8 to 3.7 a week).",
+"Sgt. Falkirk":"Flight-tagged: the system estimates 31 minutes against about 5 real, yet pings rose 47%. Took over Uptown pings (0.8 to 6.0 a week). Two 'gone before I could answer' tickets on 14 Aug.",
+"Captain Vantage":"The system's estimates match reality. Took over Old Town pings (0.7 to 6.0 a week). One ticket about a callout moving on during suiting up. A clean control.",
+"Stormwrack":"Took over Harborside pings (1.2 to 6.0 a week). Three misses in the first 25 hours, the closest to the pattern of the four, and then pings rose.",
+"The Gale":"Flight-tagged, and took over Eastgate. On 13 and 14 Aug Meteor Mite was pinged first and missed, and The Gale was pinged about 61 seconds later and took both. No tickets mention this responder.",
+"Nightwell":"Among the three nearest on 37% of callouts, more than anyone. A run of misses and declines on 15–17 Aug was followed by five accepts in a row, and the rebuilt score recovered."
+};
+const names=Object.keys(D);
+names.forEach(n=>{const d=D[n];d.tot=d.w.map(x=>x[0]+x[1]+x[2]);d.last=d.tot[9];d.delta=d.last-d.wkb;d.end=d.w[9][3];d.mpB=Math.round(100*d.mb/d.nb);d.mpA=Math.round(100*d.ma/d.na);d.fpB=Math.round(100*d.fb/d.lb);d.fpA=Math.round(100*d.fa/d.la);d.gap=Math.round(d.est-d.act);d.hot=d.mpA>=40;d.caps=d.c.split(", ")});
+names.sort((a,b)=>D[a].delta-D[b].delta);
+const id=n=>"r-"+n.toLowerCase().replace(/[^a-z]+/g,"-");
+const fmt=v=>(v>0?"+":v<0?"−":"")+Math.abs(Math.round(v));
+function spark(d){const W=100,H=28,m=3,mx=22;const p=d.tot.map((v,i)=>[m+i*(W-2*m)/9,H-m-(H-2*m)*v/mx]);const col=d.delta<=-3?"var(--accent)":"var(--gain)";
+const pre=p.slice(0,6).map(q=>q.join(",")).join(" ");const post=p.slice(5).map(q=>q.join(",")).join(" ");
+return `<svg width="100" height="28" viewBox="0 0 100 28"><polyline points="${pre}" fill="none" stroke="#b8bcc3" stroke-width="2" stroke-linejoin="round"/><polyline points="${post}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round"/><circle cx="${p[9][0]}" cy="${p[9][1]}" r="3" fill="${col}"/></svg>`}
+function slider(b,a,mx,hotA){const W=96,x=v=>6+(W-12)*Math.min(v,mx)/mx;const c=hotA?"var(--accent)":"var(--down)";
+return `<svg width="${W}" height="18" viewBox="0 0 ${W} 18"><line x1="6" x2="${W-6}" y1="9" y2="9" stroke="var(--track)" stroke-width="2"/><line x1="${x(b)}" x2="${x(a)}" y1="9" y2="9" stroke="#b8bcc3" stroke-width="2"/><circle cx="${x(b)}" cy="9" r="4" fill="#b8bcc3"/><circle cx="${x(a)}" cy="9" r="5" fill="${c}"/></svg>`}
+function bar(v){const W=84;const c=v<.3?"var(--accent)":"var(--down)";return `<svg width="${W}" height="10" viewBox="0 0 ${W} 10"><rect x="0" y="2" width="${W}" height="6" rx="3" fill="var(--track)"/><rect x="0" y="2" width="${Math.max(2,W*v)}" height="6" rx="3" fill="${c}"/></svg>`}
+let t=`<div class="row head"><div>Responder</div><div>Pings a week ↑</div><div>Missed %</div><div>Rebuilt score</div><div>First in usual area</div><div style="text-align:right">Travel estimate</div><div>Capabilities</div></div>`;
+names.forEach(n=>{const d=D[n];const fl=d.caps.includes("flight");
+t+=`<a class="row${d.hot?" hot":""}" href="#${id(n)}"><div><div class="nm">${n}${d.hot?'<span class="dot"></span>':""}</div><div class="loc">${d.a} · ${d.h}</div></div>
+<div class="cell">${spark(d)}<span>${Math.round(d.wkb)} → ${d.last}</span></div>
+<div class="cell">${slider(d.mpB,d.mpA,70,d.hot)}<span>${d.mpB}% → ${d.mpA}%</span></div>
+<div class="cell">${bar(d.end)}<span>${d.rel.toFixed(2)} → ${d.end.toFixed(2)}</span></div>
+<div class="cell">${slider(d.fpB,d.fpA,100,d.fpA<d.fpB-30)}<span>${d.fpB}% → ${d.fpA}%</span></div>
+<div class="trv${fl?" big":""}"><b>${d.gap>=0?"+":"−"}${Math.abs(d.gap)} min</b><span>real avg ${Math.round(d.act)} min</span></div>
+<div class="tags">${d.caps.map(c=>`<span class="tag${c==="flight"?" fl":""}">${c}</span>`).join("")}</div></a>`});
+document.getElementById("tbl").innerHTML=t;
+function weekly(d){const W=560,H=200,l=30,r=34,tp=16,b=26,mx=22,ph=H-tp-b,step=(W-l-r)/10,bw=26;
+const y=v=>tp+ph*(1-v/mx);let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Weekly pings by outcome for ${d.n} with the rebuilt score">`;
+[0,10,20].forEach(g=>{s+=`<line x1="${l}" x2="${W-r}" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)"/><text x="${l-6}" y="${y(g)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${g}</text>`});
+d.w.forEach((w,i)=>{const cx=l+i*step+step/2,x=cx-bw/2;let base=0;[[w[0],"var(--taken)"],[w[1],"var(--down)"],[w[2],"var(--miss)"]].forEach(([v,c])=>{if(v>0){const h=ph*v/mx;s+=`<rect x="${x}" y="${y(base+v)}" width="${bw}" height="${Math.max(1,h-1)}" fill="${c}" rx="1"/>`;base+=v}});
+s+=`<text x="${cx}" y="${H-8}" text-anchor="middle" font-size="10.5" fill="var(--muted)">${wl[i]}</text>`});
+const rx=l+6*step;s+=`<line x1="${rx}" x2="${rx}" y1="${tp-6}" y2="${tp+ph}" stroke="var(--ink2)" stroke-width="1.2"/><text x="${rx+4}" y="${tp+4}" font-size="11.5" fill="var(--ink2)">4.2</text>`;
+const sy=v=>tp+ph*(1-v);const pts=d.w.map((w,i)=>[l+i*step+step/2,sy(w[3])]);
+s+=`<polyline points="${pts.map(q=>q.join(",")).join(" ")}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>`;
+pts.forEach(q=>{s+=`<circle cx="${q[0]}" cy="${q[1]}" r="2.6" fill="var(--ink)"/>`});
+s+=`<text x="${W-r+6}" y="${sy(1)+4}" font-size="11" fill="var(--muted)">1</text><text x="${W-r+6}" y="${sy(0)+4}" font-size="11" fill="var(--muted)">0</text></svg>`;return s}
+function strip(label,key,mn,mx,f,self){const sc=v=>100*(Math.min(Math.max(v,mn),mx)-mn)/(mx-mn);
+let dots=names.filter(n=>n!==self).map(n=>`<span class="d" style="left:${sc(D[n][key])}%"></span>`).join("")+`<span class="d me" style="left:${sc(D[self][key])}%"></span>`;
+return `<div class="st"><div class="l">${label}</div><div class="t"><div class="tr">${dots}</div><div class="v">${f(D[self][key])}</div></div></div>`}
+let cs="";
+names.forEach(n=>{const d=D[n];d.n=n;
+const lead=`Before 4.2: first asked for ${d.fpB}% of ${d.a} callouts and took ${d.tb} of ${d.nb} pings. After 12 Aug: ${d.mpA}% of pings missed, ${Math.round(d.wkb)} → ${d.last} pings a week, rebuilt score ${d.rel.toFixed(2)} → ${d.end.toFixed(2)}.`;
+cs+=`<section class="card" id="${id(n)}"><h3>${n}${d.hot?'<span class="dot" style="width:10px;height:10px"></span>':""}</h3><div class="loc" style="margin:0 0 10px">${d.a} · ${d.h}</div>
+<p class="lead">${lead}</p><p class="story">${S[n]}</p><div class="tags">${d.caps.map(c=>`<span class="tag${c==="flight"?" fl":""}">${c}</span>`).join("")}</div>
+<div class="panels"><div class="panel"><h4>Every week: pings by outcome, and the rebuilt score</h4>
+<div class="lg"><span><i style="background:var(--taken)"></i>taken</span><span><i style="background:var(--down)"></i>turned down</span><span><i style="background:var(--miss)"></i>missed</span><span>line: rebuilt score, 0 to 1</span></div>${weekly(d)}</div>
+<div class="panel"><h4>Where ${n} sits among all 16</h4><p class="cap">Orange is ${n}; grey dots are the other 15.</p>
+${strip("Workload: change in pings a week","delta",-14,8,fmt,n)}
+${strip("Reliability: missed % after the release","mpA",0,70,v=>v+"%",n)}
+${strip("Standing: rebuilt score, end of data","end",0,1,v=>v.toFixed(2),n)}
+${strip("Usual area: first asked, after the release","fpA",0,100,v=>v+"%",n)}</div></div></section>`});
+document.getElementById("cards").innerHTML=cs;
+</script>
+</body>
+</html>
