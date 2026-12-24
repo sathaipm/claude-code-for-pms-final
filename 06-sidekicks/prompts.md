@@ -43,4 +43,4 @@ merge it
 
 **Lab A, the skill:** My skill checks the problem, owner and scope, a measurable success measure, scope creep and bundling, and unsupported claims, and on my director brief it flagged a missing owner, five fixes bundled with no order, success measures with no date, and numbers with no source file.
 
-**Lab B, the schedule:** I would send back ___ first, because ___.
+**Lab B, the schedule:** I would send back Requisition Approval Chains first, because one approval step has grown into five asks with no phasing, nothing is ruled out, and what ships together is still "TBD" (from `monday-run.md`).

@@ -48,8 +48,8 @@ switch back to branch again
 
 ## What I found
 
-**Lab A, the pings:** The number we would defend is ___, and it came from ___.
+**Lab A, the pings:** The number we would defend is that four responders missed 53–64% of their pings after 12 Aug, against 10–18% for the other twelve, and it came from the pings table in the Rook database (29 Jun–6 Sep 2026), checked by re-running the 16-responder table.
 
-**Lab B, the pings and the tickets:** The pings and the tickets ___.
+**Lab B, the pings and the tickets:** The pings and the tickets agree that the 60-second wait raised misses for everyone ("gone before I could answer", and the gap after a miss fell from about 92s to 62s). The "phone never goes off" tickets fit the four quiet responders, but the data can't tell a slow answer from a ping that never arrived.
 
-**Lab C, one responder:** What happened to ___ was ___.
+**Lab C, one responder:** What happened to Vesper was that after 12 Aug 9 of 17 pings were missed (53%), the offers moved to Nightwell, Captain Vantage and The Longcast, and Vesper went from about 14 pings a week to 5, 2, then 1.
