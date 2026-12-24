@@ -34,6 +34,18 @@ stack rank hypothesis based on the evidences, data avialable, gap analysis, etc
 
 merge it
 
+### 6.
+
+resume module 4
+
+### 7.
+
+turn the hypothesis into a sharable artifact.  After the sharalea artifact is created, I want you to play the role of each stakeholder using different modeil(Sonnet and opus). I want the stakeholders to debate until they are aligned on my proposed stack ranking and understanding of each hyome back to me once they are done and let me know what if any changes we should we consider
+
+### 8.
+
+if we proceed with the first hypothesis and revert the 60s time, can we run some kind of modeling around the data that we have to see how it'd change the shape of things?
+
 ---
 
 ## What I found

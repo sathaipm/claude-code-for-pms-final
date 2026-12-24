@@ -19,14 +19,28 @@ GitHub.
 
 ### 1.
 
+Read final project info from module 6
+
 ### 2.
 
+Dont build anything.  Help me understand what skill can be created that otherwise take from on module 1 to module 5 end to end in a generic that we have gone through.  Where I will present a problem, you Interview me until you feel confident and then we can get into a build..
+
 ### 3.
+
+Lets take a look at what we have built trhought this course module 1 to module,5, what is a generic skill we can create and I can leverage to from idea to artifact with all the underlying gates we estabilish here (ex - contect building,through some kind of interview cycle, pulling in data, crafting hypothesis, decision brief, prototype, etc.) interview me until you are confiden on my ask
+
+### 4.
+
+save my work, then run the module 6 skill creation
+
+### 5.
+
+merge it
 
 ---
 
 ## What I found
 
-**Lab A, the skill:** My skill checks ___, and on my director brief it flagged ___.
+**Lab A, the skill:** My skill checks the problem, owner and scope, a measurable success measure, scope creep and bundling, and unsupported claims, and on my director brief it flagged a missing owner, five fixes bundled with no order, success measures with no date, and numbers with no source file.
 
 **Lab B, the schedule:** I would send back ___ first, because ___.
