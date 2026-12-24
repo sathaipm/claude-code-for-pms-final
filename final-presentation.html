@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rook Dispatch after Release 4.2: what happened, and the way back</title>
+<style>
+:root{
+  --bg:#f7f6f2; --card:#ffffff; --ink:#1b1f24; --muted:#586069; --line:#d9d6cc;
+  --accent:#2a4d9b; --accent-soft:#e6ecf9;
+  --good:#16603a; --good-bg:#dff1e6;
+  --est:#8a4b00; --est-bg:#fdeccd;
+  --ill:#6b5900; --ill-bg:#fbf3b8;
+  --bad:#8f1d1d; --bad-bg:#f8dcdc;
+  --bar-a:#b3402e; --bar-b:#6b7a90;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14171b; --card:#1d2228; --ink:#eceff3; --muted:#a2acb8; --line:#313a44;
+    --accent:#8fb0ff; --accent-soft:#222c44;
+    --good:#7ad9a3; --good-bg:#17382a;
+    --est:#ffc470; --est-bg:#43300f;
+    --ill:#f1dc6b; --ill-bg:#403a10;
+    --bad:#ff9d9d; --bad-bg:#4a1d1d;
+    --bar-a:#ff8c78; --bar-b:#8d9bb0;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:clamp(18px,1.9vw,26px);line-height:1.45}
+.deck{height:100vh;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;padding:5vh 6vw 9vh;display:none;flex-direction:column;overflow:auto}
+.slide.on{display:flex}
+h1{font-size:clamp(34px,5vw,68px);line-height:1.1;margin:0 0 .4em}
+h2{font-size:clamp(28px,3.4vw,46px);line-height:1.15;margin:0 0 .5em}
+h3{font-size:1.05em;margin:0 0 .3em}
+p{margin:.35em 0}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.62em;margin-bottom:.6em}
+.lead{font-size:1.15em}
+.muted{color:var(--muted)}
+.small{font-size:.72em}
+.grid{display:grid;gap:1.1vw;margin-top:.6em}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.7em .9em}
+.card.big{padding:1em 1.2em}
+.num{font-size:2.1em;font-weight:800;line-height:1;color:var(--accent)}
+.tag{display:inline-block;font-size:.6em;font-weight:700;padding:.12em .55em;border-radius:999px;vertical-align:middle;white-space:nowrap}
+.t-m{background:var(--good-bg);color:var(--good)}
+.t-e{background:var(--est-bg);color:var(--est)}
+.t-i{background:var(--ill-bg);color:var(--ill)}
+.t-n{background:var(--bad-bg);color:var(--bad)}
+table{border-collapse:collapse;width:100%;font-size:.78em;margin-top:.5em}
+th,td{border-bottom:1px solid var(--line);padding:.35em .55em;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.85em}
+ul{margin:.3em 0;padding-left:1.1em}
+li{margin:.25em 0}
+.bar-row span:last-child{white-space:nowrap}
+.bar-row{display:grid;grid-template-columns:6.5em 1fr 6.5em;gap:.6em;align-items:center;margin:.25em 0;font-size:.78em}
+.bar{height:1.1em;border-radius:5px;background:var(--bar-b)}
+.bar.a{background:var(--bar-a)}
+.legend span{display:inline-block;margin-right:1.2em;font-size:.7em}
+.dot{display:inline-block;width:.8em;height:.8em;border-radius:3px;margin-right:.35em;vertical-align:baseline}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:1em;padding:.6em 6vw;background:var(--bg);border-top:1px solid var(--line);font-size:.62em;z-index:5}
+.nav button{font:inherit;padding:.35em .9em;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.nav button:hover{border-color:var(--accent)}
+.prog{flex:1;height:5px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);width:0}
+.foot{color:var(--muted);font-size:.55em;margin-top:auto;padding-top:.8em}
+a{color:var(--accent)}
+.all .deck{height:auto;overflow:visible}
+.all .slide{position:relative;display:flex;min-height:auto;border-bottom:3px solid var(--line);padding-bottom:5vh}
+.all .nav{display:none}
+@media print{
+  .deck{height:auto;overflow:visible}
+  .slide{position:relative;display:flex;page-break-after:always;min-height:0}
+  .nav{display:none}
+  body{font-size:15px}
+}
+@media (max-width:820px){.g2,.g3,.g4{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- 1 Title -->
+<section class="slide on">
+  <div class="kicker">Claude Code for PMs · Final project</div>
+  <h1>Rook Dispatch after Release 4.2:<br>what happened, and the way back</h1>
+  <p class="lead">Release 4.2 shipped on 12 August 2026. Responders stopped answering the way they used to, and tickets ran about three times normal.</p>
+  <p class="lead">This deck says what we found, how sure we are, and what to decide next.</p>
+  <p class="muted">Prepared by the new Dispatch PM, for the Dispatch team. Data: 29 Jun – 6 Sep 2026. Rook Industries is a fictional teaching scenario. Rough draft, not reviewed by engineering.</p>
+  <p class="small muted">Keys: → next · ← back · A shows all slides.</p>
+  <div class="foot">Responders appear by cover name only. People appear by role.</div>
+</section>
+
+<!-- 2 Answer first -->
+<section class="slide">
+  <div class="kicker">The answer first</div>
+  <h2>Two things likely happened, one after the other</h2>
+  <div class="grid g2">
+    <div class="card big">
+      <h3>1. The shorter wait raised misses for everyone</h3>
+      <p>The ping wait went from 90 to 60 seconds. Missed pings went from 1–3% of pings a week to 13–21%. <span class="tag t-m">Measured</span></p>
+    </div>
+    <div class="card big">
+      <h3>2. A penalty with no way back likely kept four responders down</h3>
+      <p>A miss costs 0.12 and nothing gives it back over time. Four responders fell from about 12 pings a week to 0–3. <span class="tag t-m">Measured</span> The score link is inferred. <span class="tag t-e">Estimated</span></p>
+    </div>
+  </div>
+  <p class="lead" style="margin-top:.8em"><b>The way back:</b> a fair wait, a score that eases back, a phone that confirms it got the offer, and a reason the responder can see.</p>
+  <p class="muted">Still unknown: why the four missed so much in the first days. The data cannot tell a slow answer from an offer that never arrived.</p>
+</section>
+
+<!-- 3 What 4.2 changed -->
+<section class="slide">
+  <div class="kicker">The release</div>
+  <h2>4.2 changed three things at once</h2>
+  <table>
+    <tr><th>What</th><th>Before (4.1)</th><th>After (4.2)</th></tr>
+    <tr><td>Weight on how close the responder is</td><td>0.45</td><td>0.60</td></tr>
+    <tr><td>Weight on recent acceptance</td><td>0.40</td><td>0.25</td></tr>
+    <tr><td>Weight on capability match</td><td>0.15</td><td>0.15 (unchanged)</td></tr>
+    <tr><td>Wait before an offer moves to the next responder</td><td>90 seconds</td><td>60 seconds</td></tr>
+  </table>
+  <p class="small muted">Source: the Rook wiki release page and <code>config.py</code>. <span class="tag t-m">Measured</span></p>
+  <div class="card big" style="margin-top:.8em">
+    <p><b>How a score works.</b> Score = 0.60 × closeness + 0.25 × recent acceptance + 0.15 × capability. An accept earns 0.08. A decline costs 0.12. A missed ping counts as a decline. The acceptance score never fades.</p>
+  </div>
+  <p class="muted">The wait and the weights shipped together, so the data cannot fully separate them.</p>
+</section>
+
+<!-- 4 Two piles -->
+<section class="slide">
+  <div class="kicker">Evidence 1 · What people say</div>
+  <h2>The interviews and the tickets agree on the symptom</h2>
+  <div class="grid g3">
+    <div class="card"><div class="num">48 → 0</div><p>Tickets before 12 Aug, and how many were about pings vanishing or going quiet. <span class="tag t-m">Measured</span></p></div>
+    <div class="card"><div class="num">45 of 107</div><p>Tickets from 12 Aug that are about pings. <span class="tag t-m">Measured</span></p></div>
+    <div class="card"><div class="num">30 + 13</div><p>"Phone never goes off" (30, from four responders getting far fewer pings) and "gone before I could answer" (13, from nine responders). <span class="tag t-m">Measured</span></p></div>
+  </div>
+  <p class="lead" style="margin-top:.8em">Handlers describe offers moving on faster than a responder can act, and uneven work: quiet for some, non-stop for others.</p>
+  <p class="muted">What this cannot tell us: the tickets show who and when, not why. The interviews cannot tell the 60-second wait from the ranking change or a seasonal dip.</p>
+</section>
+
+<!-- 5 Pings: missed share -->
+<section class="slide">
+  <div class="kicker">Evidence 2 · What the numbers say</div>
+  <h2>The wait explains the misses. It does not explain the four.</h2>
+  <p class="small muted">Share of pings missed, by week starting. <span class="tag t-m">Measured</span> Source: pings table.</p>
+  <div class="legend"><span><i class="dot" style="background:var(--bar-a)"></i>The four quiet responders</span><span><i class="dot" style="background:var(--bar-b)"></i>The other twelve</span></div>
+  <div>
+    <div class="bar-row"><span>10 Aug</span><div><div class="bar a" style="width:40%"></div><div class="bar" style="width:16%;margin-top:3px"></div></div><span>40% · 16%</span></div>
+    <div class="bar-row"><span>17 Aug</span><div><div class="bar a" style="width:56%"></div><div class="bar" style="width:13%;margin-top:3px"></div></div><span>56% · 13%</span></div>
+    <div class="bar-row"><span>24 Aug</span><div><div class="bar a" style="width:67%"></div><div class="bar" style="width:13%;margin-top:3px"></div></div><span>67% · 13%</span></div>
+    <div class="bar-row"><span>31 Aug</span><div><div class="bar a" style="width:100%"></div><div class="bar" style="width:11%;margin-top:3px"></div></div><span>100% · 11%</span></div>
+  </div>
+  <p class="small muted">The four had 43, 16, 6 and 3 pings in those weeks, so the last bar rests on very few pings.</p>
+  <ul>
+    <li>Everyone missed more after 12 Aug: from 1–3% a week to 13–21%. <span class="tag t-m">Measured</span></li>
+    <li>The gap after a missed ping fell from about 92s to 62s, which fits the 60-second wait. <span class="tag t-m">Measured</span></li>
+    <li>From 12 Aug, the four missed 53–64% of their pings. The other twelve missed 10–18%. <span class="tag t-m">Measured</span></li>
+  </ul>
+</section>
+
+<!-- 6 Where pings went -->
+<section class="slide">
+  <div class="kicker">Evidence 2 · What the numbers say</div>
+  <h2>The four's pings did not disappear. They moved.</h2>
+  <div class="grid g2">
+    <div>
+      <p class="small muted">Pings a week, before 12 Aug against after 17 Aug. <span class="tag t-m">Measured</span></p>
+      <div class="bar-row"><span>Farlight</span><div class="bar a" style="width:90%"></div><span>12.0</span></div>
+      <div class="bar-row"><span>→ after</span><div class="bar" style="width:10%"></div><span>1.3</span></div>
+      <div class="bar-row"><span>The Undertow</span><div class="bar a" style="width:90%"></div><span>12.0</span></div>
+      <div class="bar-row"><span>→ after</span><div class="bar" style="width:15%"></div><span>2.0</span></div>
+      <div class="bar-row"><span>Meteor Mite</span><div class="bar a" style="width:84%"></div><span>11.2</span></div>
+      <div class="bar-row"><span>→ after</span><div class="bar" style="width:17%"></div><span>2.3</span></div>
+      <div class="bar-row"><span>Vesper</span><div class="bar a" style="width:100%"></div><span>13.8</span></div>
+      <div class="bar-row"><span>→ after</span><div class="bar" style="width:20%"></div><span>2.7</span></div>
+    </div>
+    <div class="card big">
+      <h3>Old Town, as an example (pings a week)</h3>
+      <table>
+        <tr><th>Responder</th><th>Before</th><th>After</th></tr>
+        <tr><td>Vesper</td><td>11.5</td><td>2.0</td></tr>
+        <tr><td>Nightwell</td><td>0.3</td><td>6.0</td></tr>
+        <tr><td>Captain Vantage</td><td>0.7</td><td>6.0</td></tr>
+        <tr><td>The Longcast</td><td>1.0</td><td>3.0</td></tr>
+      </table>
+      <p class="small muted">Total pings stayed flat at about 158–177 a week. The four's loss is the others' gain. <span class="tag t-m">Measured</span></p>
+    </div>
+  </div>
+  <p class="muted">Location alone does not explain it. Meteor Mite and The Gale share an area. Mite collapsed and The Gale rose.</p>
+</section>
+
+<!-- 7 Code -->
+<section class="slide">
+  <div class="kicker">Evidence 3 · What the code does</div>
+  <h2>The code has no way back</h2>
+  <table>
+    <tr><th>What the code does</th><th>Why it matters</th></tr>
+    <tr><td>A miss counts as a decline, and costs 0.12. An accept earns only 0.08.</td><td>Anyone who takes under about 60% of offers slides down.</td></tr>
+    <tr><td>Only an accept raises a score. It never fades.</td><td>A responder who is not asked cannot earn a way back. A <code>TODO(2019)</code> in <code>history.py</code> asks the question and was never answered.</td></tr>
+    <tr><td>One score formula for every responder.</td><td>No separate rule for people who turn jobs down. It looks like it fell out that way.</td></tr>
+    <tr><td>Scores live in memory only. Nothing records scores, ranks or answer times.</td><td>A restart may reset everyone to 0.5 and erase the evidence. We cannot prove what happened.</td></tr>
+    <tr><td>Sending to the phone is an empty placeholder. Nothing checks an offer arrived.</td><td>A failed delivery would count as a miss.</td></tr>
+  </table>
+  <p class="small muted">Source: <code>00-rook/code/dispatch-routing</code>, read only. <span class="tag t-m">Measured</span></p>
+  <p>Under the 4.2 weights, a rival the system puts 14 minutes away with a near-full score overtakes a responder 5 minutes away once that responder's score falls below about 0.5. Who was asked first since 17 Aug matches this in all four areas. <span class="tag t-e">Estimated</span></p>
+</section>
+
+<!-- 8 Candidate causes -->
+<section class="slide">
+  <div class="kicker">Putting it together</div>
+  <h2>Candidate causes, ranked by what we can show</h2>
+  <table>
+    <tr><th>Candidate</th><th>Confidence</th><th>For</th><th>Against or missing</th></tr>
+    <tr><td><b>60-second wait</b> starts the misses</td><td>Medium-high</td><td>Misses rose from 12 Aug. The gap after a miss fell to about 62s.</td><td>Does not explain why four missed far more. No answer times.</td></tr>
+    <tr><td><b>Offers not reaching phones</b></td><td>Unknown. Check first.</td><td>The four kept missing while others improved. "Phone never goes off" tickets.</td><td>Nothing shows delivery failed. The code does not check.</td></tr>
+    <tr><td><b>Miss penalty, no recovery</b> keeps them down</td><td>Medium-high</td><td>Who is asked first fits low scores. Pings moved to nearby responders.</td><td>No stored scores. Rebuilt scores assume a 0.5 start and no restart.</td></tr>
+    <tr><td>New ranking weights</td><td>Low</td><td>Weight on closeness went up.</td><td>The old weights would have let rivals move ahead sooner.</td></tr>
+    <tr><td>Wrong travel estimates</td><td>Low</td><td>Far off for flight responders outside home areas.</td><td>Two of the three flight responders gained pings.</td></tr>
+    <tr><td>Season</td><td>Open</td><td>August is called soft.</td><td>No earlier Augusts in the data. Demand fell 14–21% where four collapsed, too little to explain it.</td></tr>
+  </table>
+  <p class="small muted">Handler and capability were checked and ruled out. This ranking was stress-tested by simulated roles. No real team member has reviewed it.</p>
+</section>
+
+<!-- 9 Way back: Vesper -->
+<section class="slide">
+  <div class="kicker">The way back · told from one responder's side</div>
+  <h2>Vesper: from first call to almost never</h2>
+  <div class="grid g3">
+    <div class="card"><div class="num">85%</div><p>Old Town callouts where Vesper was asked first before 12 Aug (61 of 72). <span class="tag t-m">Measured</span></p></div>
+    <div class="card"><div class="num">9 of 17</div><p>Pings missed after 12 Aug (53%). Before: 3 of 86 (3%). <span class="tag t-m">Measured</span></p></div>
+    <div class="card"><div class="num">13%</div><p>Share of Old Town callouts Vesper is asked first now. Nightwell 32%, Captain Vantage 29%, The Longcast 26%. <span class="tag t-m">Measured</span></p></div>
+  </div>
+  <p class="lead" style="margin-top:.7em">Vesper's handler hears the buzz, then "by the time he's actually got a thumb on the screen, it's gone". Nothing in the app tells Vesper why offers stopped.</p>
+  <p class="muted">Vesper is one example, a flight responder in Old Town. The prototype does not test the fix for other responders.</p>
+  <p>The prototype shows this from Vesper's phone, with a switch between timing options: <a href="05-super-speed/prototype.html">05-super-speed/prototype.html</a>. The brief is <a href="05-super-speed/brief.md">05-super-speed/brief.md</a>.</p>
+</section>
+
+<!-- 10 Fixes -->
+<section class="slide">
+  <div class="kicker">The way back · what we would fix</div>
+  <h2>Five fixes, and the timing choice</h2>
+  <div class="grid g2">
+    <div class="card">
+      <ol style="margin:.2em 0;padding-left:1.2em">
+        <li><b>A fair wait.</b> The timing option the team picks.</li>
+        <li><b>Scores ease back.</b> A quiet responder moves toward normal over time. <span class="tag t-n">Needs build</span></li>
+        <li><b>Delivery is confirmed.</b> The phone says "got it". <span class="tag t-n">Needs build</span></li>
+        <li><b>Answer times are recorded.</b> A late answer and a missing offer look different. <span class="tag t-n">Needs build</span></li>
+        <li><b>Why a responder is quiet.</b> A plain reason and what helps. <span class="tag t-n">Needs build</span></li>
+      </ol>
+    </div>
+    <div class="card">
+      <table>
+        <tr><th>Option</th><th>What it does</th></tr>
+        <tr><td><b>A</b> Stay at 60s</td><td>No change. Late answers keep counting as misses.</td></tr>
+        <tr><td><b>B</b> Back to 90s</td><td>Restores the 4.1 wait. Slower to reach the next responder.</td></tr>
+        <tr><td><b>C</b> 60s from delivery</td><td>Needs delivery confirmation, which does not exist.</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="card big" style="margin-top:.8em">
+    <p><b>What a model says.</b> Going back to 90s alone keeps the four at about 7–9 pings a week. Going back and resetting scores gives about 9, 11, 25 or 40 a week if the revert wins back none, half, three quarters or all of the extra misses. <span class="tag t-e">Estimated</span> The real share is unknown, because the data has no answer times.</p>
+  </div>
+  <p class="muted">A hope, not a forecast: Vesper back toward about 14 pings a week, the other three toward about 12.</p>
+</section>
+
+<!-- 11 Who loses + unknowns -->
+<section class="slide">
+  <div class="kicker">Honest limits</div>
+  <h2>Who may lose out, and what we do not know</h2>
+  <div class="grid g2">
+    <div class="card big">
+      <h3>Who may lose out</h3>
+      <p>Old Town work is a fixed pool. If a quiet responder recovers, nearby responders' offers may drop. Nightwell, Captain Vantage and The Longcast are first asked for 87% of Old Town callouts between them. <span class="tag t-m">Measured</span></p>
+      <p>Any recovery rule must be tested offline against this before it ships. How fairness is measured is not decided.</p>
+    </div>
+    <div class="card big">
+      <h3>What we do not know</h3>
+      <ul>
+        <li>Answer times for missed pings.</li>
+        <li>Whether offers reached phones on 12–14 Aug.</li>
+        <li>Real stored scores, and whether a restart wiped them.</li>
+        <li>How the reported acceptance rate is counted.</li>
+        <li>Earlier Augusts, to test the season idea.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="lead" style="margin-top:.8em">Before anyone restarts or deploys: confirm whether scores are saved. A restart may reset everyone to 0.5 and hide the problem.</p>
+  <p class="small muted">Rules kept: tell the engineering manager before any <code>config.py</code> value changes. Tell the Supply team before the availability record changes.</p>
+</section>
+
+<!-- 12 Skill -->
+<section class="slide">
+  <div class="kicker">Making it repeatable</div>
+  <h2>A skill that checks briefs, and runs without me</h2>
+  <p><b>review-checklist</b> checks a brief for six things: the problem, one named owner, scope, a success measure we can check, scope creep and bundling, and claims with no support. It gives each brief a verdict.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Tested on my own brief</h3>
+      <p>Verdict: send back for changes. No named owner, five fixes with no order, success measures with no date, numbers with no source file.</p>
+    </div>
+    <div class="card">
+      <h3>Run on a schedule</h3>
+      <p>A scheduled task, "Monday brief review", reviews the four briefs in the team folder every Monday at about 9am and writes <code>06-sidekicks/monday-run.md</code>. It has run once, by hand, on 24 Dec.</p>
+    </div>
+  </div>
+  <table>
+    <tr><th>Send back, in order</th><th>Why</th></tr>
+    <tr><td>1. Requisition Approval Chains</td><td>One approval step grew into five asks with no phasing.</td></tr>
+    <tr><td>2. Bulk Callout</td><td>No owner.</td></tr>
+    <tr><td>3. Handler Phone App</td><td>One handler's quote, no build team, no baseline.</td></tr>
+    <tr><td>4. Routing Override Audit Log</td><td>Tidy, but no success measure.</td></tr>
+  </table>
+  <p class="small muted">The checklist judges what is written. It does not check the briefs against the wiki, database or code.</p>
+</section>
+
+<!-- 13 How checked -->
+<section class="slide">
+  <div class="kicker">How this was checked</div>
+  <h2>What is solid, and what is a model's guess</h2>
+  <div class="grid g2">
+    <div class="card big">
+      <h3>Solid</h3>
+      <ul>
+        <li>Counts from the pings and tickets tables, re-run against the database.</li>
+        <li>The score rules, read from the code.</li>
+        <li>The 60-second wait, seen in the gap after a missed ping.</li>
+      </ul>
+    </div>
+    <div class="card big">
+      <h3>A model's guess</h3>
+      <ul>
+        <li>Rebuilt scores. The data has none. <span class="tag t-e">Estimated</span></li>
+        <li>The what-if numbers. <span class="tag t-e">Estimated</span></li>
+        <li>Ten simulated responders and handlers reviewed the prototype over three rounds. <span class="tag t-i">Simulated opinion</span></li>
+        <li>Simulated roles stress-tested the cause ranking.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="lead" style="margin-top:.8em">Only four handlers were ever interviewed. No responder was. No real member of the team has reviewed the ranking or the brief.</p>
+</section>
+
+<!-- 14 Decisions -->
+<section class="slide">
+  <div class="kicker">What I need from the team</div>
+  <h2>Decisions and next steps</h2>
+  <table>
+    <tr><th>#</th><th>Decision or step</th><th>Who</th></tr>
+    <tr><td>1</td><td>Confirm whether scores are saved, and export them before any restart or deploy.</td><td>Staff engineer</td></tr>
+    <tr><td>2</td><td>Pull answer times for missed pings. If most land between 61 and 90 seconds, the wait is the cause.</td><td>Data analyst</td></tr>
+    <tr><td>3</td><td>Check whether the four's first misses (12–14 Aug) reached the phones.</td><td>Engineering and Support</td></tr>
+    <tr><td>4</td><td>Choose which timing option to test first: A, B or C. Tell the engineering manager before any <code>config.py</code> change.</td><td>Director of Product and engineering manager</td></tr>
+    <tr><td>5</td><td>Send the "see it" changes (confirmed delivery, answer times, a plain reason) to design first. They do not change who gets asked.</td><td>Product designer</td></tr>
+    <tr><td>6</td><td>Talk to the four quiet responders through their handlers, and answer their tickets.</td><td>Design and Support</td></tr>
+  </table>
+  <p class="muted">Dates are to be set at the regroup.</p>
+  <div class="foot">Files in this repo: findings in each module's <code>prompts.md</code> · <code>02-super-hearing</code> · <code>03-rewind</code> · <code>04-x-ray-vision/hypothesis-ranking.md</code> · <code>05-super-speed/brief.md</code> and <code>prototype.html</code> · <code>.claude/skills/review-checklist</code> · <code>06-sidekicks/monday-run.md</code></div>
+</section>
+
+</div>
+
+<div class="nav">
+  <button id="prev">← Back</button>
+  <button id="next">Next →</button>
+  <div class="prog"><i id="bar"></i></div>
+  <span id="count">1 / 14</span>
+  <button id="all">All slides</button>
+</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var i=0;
+  var bar=document.getElementById('bar'), count=document.getElementById('count');
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    bar.style.width=((i+1)/slides.length*100)+'%';
+    count.textContent=(i+1)+' / '+slides.length;
+    slides[i].scrollTop=0;
+    if(history.replaceState)history.replaceState(null,'','#'+(i+1));
+  }
+  document.getElementById('next').onclick=function(){show(i+1)};
+  document.getElementById('prev').onclick=function(){show(i-1)};
+  document.getElementById('all').onclick=function(){
+    document.body.classList.toggle('all');
+    this.textContent=document.body.classList.contains('all')?'One at a time':'All slides';
+  };
+  document.addEventListener('keydown',function(e){
+    if(document.body.classList.contains('all')&&e.key!=='a'&&e.key!=='A')return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(i+1)}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1)}
+    else if(e.key==='Home')show(0);
+    else if(e.key==='End')show(slides.length-1);
+    else if(e.key==='a'||e.key==='A')document.getElementById('all').click();
+  });
+  var h=parseInt((location.hash||'').slice(1),10);
+  show(isNaN(h)?0:h-1);
+})();
+</script>
+</body>
+</html>
