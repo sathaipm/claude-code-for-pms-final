@@ -37,6 +37,42 @@ save my work, then run the module 6 skill creation
 
 merge it
 
+### 6.
+
+read Claude Code for PMs · Final Project
+
+### 7.
+
+read https://app.productschool.com/lms/student/content/ccpm%402026.1/outputs/certifications/ccpm/2026.1/Final%20Project%20Brief.html
+
+### 8.
+
+read
+
+### 9.
+
+read
+
+### 10.
+
+REcheck if we have everything before we can start working on the final-presentation.html.
+
+### 11.
+
+run the second brief and the Monday task
+
+### 12.
+
+address the prompts.md on all modules if its missing any
+
+### 13.
+
+build the final-presentation.html
+
+### 14.
+
+popups closed, check it now
+
 ---
 
 ## What I found
