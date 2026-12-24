@@ -52,6 +52,6 @@ if we proceed with the first hypothesis and revert the 60s time, can we run some
 
 **Lab A, the code:** Our theory for what is happening to responders is that missed pings push them down the list and they can't get back up, because a miss costs the same as a no, the score never fades, and only a yes to a new ping can raise it.
 
-**Lab B, Marcus's question:** Our answer to Marcus is ___, because ___.
+**Lab B, Marcus's question:** Our answer to Marcus is that the new weights apply to every responder alike, including ones who turn jobs down, because the code has one score formula and one set of weights with no separate rule for them. It looks like it fell out that way, and whether it was ever decided is still unanswered.
 
-**Lab C, how the code scores responders:** Our verdict on what the code does to responders is ___, because ___.
+**Lab C, how the code scores responders:** Our verdict on what the code does to responders is that it punishes a miss as hard as a refusal and never gives it back, so a run of early misses can lock a responder out, because a miss or decline costs 0.12, only an accept earns 0.08, the score never fades, and nothing checks that an offer reached the phone.
