@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispatch after 4.2: what we think went wrong</title>
+<style>
+:root{--bg:#f6f6f4;--card:#fff;--line:#e4e4e0;--ink:#1c1c1a;--ink2:#55554f;--muted:#76766e;--accent:#c24a17;--hit:#0d6b5d;--hi:#e3f1ec;--mid:#fbefd9;--midt:#7d5106;--lo:#ececea;--lot:#55554f;--warn:#fbeae3}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--card:#1e1e1c;--line:#32322f;--ink:#efefeb;--ink2:#b5b5ad;--muted:#92928a;--accent:#ee7a47;--hit:#6fd6c2;--hi:#16332d;--mid:#3a2e16;--midt:#f0c46b;--lo:#2c2c2a;--lot:#b5b5ad;--warn:#33231c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:920px;margin:0 auto;padding:36px 22px 48px}
+h1{font-size:26px;margin:0 0 6px;font-weight:600;line-height:1.25}
+h2{font-size:19px;margin:38px 0 4px;font-weight:600}
+p{margin:0 0 8px}
+.meta{color:var(--muted);font-size:13px;margin:0 0 20px}
+.lede{font-size:16.5px}
+.sub{color:var(--ink2);font-size:14px;margin:0 0 12px}
+.h{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin:0 0 12px}
+.h h3{margin:0 0 6px;font-size:16px;font-weight:600;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.h p{margin:0 0 4px;color:var(--ink2);font-size:14px}
+.h b{font-weight:600;color:var(--ink)}
+.c{font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.hi{background:var(--hi);color:var(--hit)}.md{background:var(--mid);color:var(--midt)}.lw{background:var(--lo);color:var(--lot)}
+.warn{background:var(--warn);border-radius:12px;padding:14px 18px;margin:16px 0 0}
+.warn p{margin:0}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 8px}
+table{border-collapse:collapse;width:100%;min-width:540px;font-size:13.5px}
+th,td{text-align:left;padding:8px 14px;border-top:1px solid var(--line);vertical-align:top}
+th{border-top:0;color:var(--ink2);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.when{white-space:nowrap;font-weight:600}
+footer{margin-top:32px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:12.5px}
+footer p{margin:0 0 6px}
+</style>
+</head>
+<body>
+<main>
+<h1>Dispatch after 4.2: what we think went wrong</h1>
+<p class="meta">Rook Dispatch · draft for the Dispatch team · data 29 Jun – 6 Sep 2026 · not reviewed by engineering</p>
+<p class="lede">The shorter wait likely caused more missed pings for everyone. A penalty rule with no recovery over time then likely kept four responders down. We do not yet know why those four missed so many.</p>
+
+<div class="warn"><p><b>Before anyone restarts or deploys:</b> setting the wait back to 90 seconds does not by itself restore anyone’s score. A change or a deploy likely needs a restart. If scores are held only in memory, a restart puts everyone back to the starting score, which hides the problem and erases the evidence.</p></div>
+
+<h2>What people are telling us</h2>
+<p class="sub">Support tickets about pings, 12 Aug to 6 Sep. There were none before 12 Aug.</p>
+<div class="wrap"><table>
+<tr><th>Complaint</th><th class="num">Tickets</th><th>Possible causes</th></tr>
+<tr><td>“My phone never goes off”</td><td class="num">30</td><td>Offers not reaching phones, or the miss penalty. Tickets cannot tell these apart.</td></tr>
+<tr><td>“Gone before I could answer”</td><td class="num">13</td><td>The 60-second wait</td></tr>
+<tr><td>Both</td><td class="num">2</td><td></td></tr>
+</table></div>
+
+<h2>What starts the misses</h2>
+<div class="h"><h3>1. The 60-second wait <span class="c md">Medium-high</span></h3>
+<p><b>For:</b> missed pings went from 1–3% of pings a week to 13–21%. The shorter wait shows in the data.</p>
+<p><b>Limit:</b> it explains more misses for everyone, not why four responders missed far more than the rest. We have no answer times.</p></div>
+<div class="h"><h3>2. Offers not reaching phones <span class="c lw">Unknown · check first</span></h3>
+<p><b>For:</b> the four kept missing while everyone else improved (table below). The code, as we have it, would count a failed delivery as a miss.</p>
+<p><b>Limit:</b> nothing yet shows that delivery failed. The delivery code is an empty placeholder in our copy.</p></div>
+<div class="wrap"><table>
+<tr><th>Share of pings missed, week starting</th><th class="num">10 Aug</th><th class="num">17 Aug</th><th class="num">24 Aug</th><th class="num">31 Aug</th></tr>
+<tr><td>The four (pings that week: 43, 16, 6, 3)</td><td class="num">40%</td><td class="num">56%</td><td class="num">67%</td><td class="num">100%</td></tr>
+<tr><td>The other twelve</td><td class="num">16%</td><td class="num">13%</td><td class="num">13%</td><td class="num">11%</td></tr>
+</table></div>
+<p class="sub">The week of 10 Aug includes two days before the release. The four are Farlight, Vesper, The Undertow and Meteor Mite.</p>
+
+<h2>What keeps responders down</h2>
+<div class="h"><h3>3. A miss penalty with no recovery over time <span class="c md">Medium-high</span></h3>
+<p>Each responder has a score from 0 to 1 that helps decide who is asked first. A ping taken adds 0.08. A ping missed or turned down takes off 0.12. Time alone never gives points back.</p>
+<p><b>For:</b> who was asked first since 17 Aug is consistent with the four having low scores (table below). Taking pings would restore points, but they are rarely asked.</p>
+<p><b>Limit:</b> consistent with, not proof. We rebuilt the scores from the ping history. This assumes everyone started at 0.5 on 29 Jun, no restart, and a live system that matches our copy of the code.</p></div>
+<div class="wrap"><table>
+<tr><th>Area (stuck responder)</th><th>Asked first, 17 Aug – 6 Sep</th></tr>
+<tr><td>Uptown (Farlight)</td><td>Sgt. Falkirk 12, Cindermark 10, Sgt. Bulwark 4, Farlight 1</td></tr>
+<tr><td>Old Town (Vesper)</td><td>Nightwell 11, Captain Vantage 10, The Longcast 8, Vesper 5</td></tr>
+<tr><td>Harborside (The Undertow)</td><td>Stormwrack 12, Ironvale 8, The Drift 3, The Undertow 5</td></tr>
+<tr><td>Eastgate (Meteor Mite)</td><td>The Gale 39, Sgt. Bulwark 4, Meteor Mite 3, Nightwell 2</td></tr>
+</table></div>
+<p class="sub">The system estimates each of the four at 5 minutes from home. A rival it estimates at 14 minutes, with a near-full score, moves ahead once the four’s score drops below about 0.5.</p>
+
+<h2>Lower or unexplained</h2>
+<div class="h"><h3>4. Fewer callouts from release week, and how things are counted <span class="c lw">Open</span></h3>
+<p>Callouts fell from about 140 a week to 110–127. “Untaken” callouts, where no responder took the job, rose from 3–8% to 13–14%, then 5.5% in the week of 31 Aug.</p>
+<p><b>Not known:</b> whether this is seasonal demand or a change in how callouts are recorded. We also have not seen how the reported acceptance rate is counted. The dips for Corporal Ashgrove and Halfmoon remain unexplained.</p></div>
+<div class="h"><h3>5. The new ranking weights <span class="c lw">Low, for the four</span></h3>
+<p>Distance now counts for more. The old weights would have let rivals move ahead even sooner.</p></div>
+<div class="h"><h3>6. Wrong travel-time estimates <span class="c lw">Low</span></h3>
+<p>Estimates are far off for the three responders who fly, outside their home areas. Two of the three gained pings.</p></div>
+
+<h2>Proposed actions</h2>
+<p class="sub">Dates are to be written in at sign-off.</p>
+<div class="wrap"><table>
+<tr><th>When</th><th>Action</th><th>Owner</th></tr>
+<tr><td class="when">First</td><td>Before any restart or deploy, confirm scores are saved. If not, export them.</td><td>Staff engineer</td></tr>
+<tr><td class="when">2 working days</td><td>Reply to open ping tickets: what changed, what we don’t know, when we will write again. No promise of recovery. Contact the handlers of quiet responders.</td><td>Support lead</td></tr>
+<tr><td class="when">1 week</td><td>Get delivery logs for 12–14 Aug. Start recording each offer’s score, rank, answer time and whether it reached the phone.</td><td>Engineering</td></tr>
+<tr><td class="when">1 week</td><td>Check whether 4.2 changed how callouts are recorded. Pull last year’s August volumes. Report answer times once recorded.</td><td>Data analyst</td></tr>
+<tr><td class="when">2 weeks</td><td>Voluntary short interviews with responders, including quiet ones, with a walkthrough of an offer on their phone. Through handlers, cover names only.</td><td>Product designer, support lead</td></tr>
+<tr><td class="when">2 weeks</td><td>Decide on a test of 60 against 90 seconds. This does not wait for recovery testing. Tell ticket filers and handlers the decision.</td><td>Engineering manager</td></tr>
+<tr><td class="when">Trigger</td><td>Once recording is live, if more than 10% of callouts go untaken in any week, restore 90 seconds. Save scores first and tell the engineering manager. If callout recording changed, reset this threshold before using it.</td><td>Engineering manager</td></tr>
+</table></div>
+<p class="sub">Any change to the score rules needs offline testing first. Open concern: the four get no score relief before the two-week decision.</p>
+
+<footer>
+<p>Plain meanings: a <b>ping</b> is a job offer sent to a responder’s phone. A <b>missed</b> ping is one not answered within the wait.</p>
+<p>Stress-tested in a debate between six simulated stakeholder roles. No one on the team has reviewed or agreed it. Tell the engineering manager before changing any value in config.py, and the Supply team before changing the availability record. Cover names only. Rook Industries is a fictional teaching scenario.</p>
+</footer>
+</main>
+</body>
+</html>
