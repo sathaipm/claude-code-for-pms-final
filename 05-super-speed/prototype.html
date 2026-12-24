@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vesper's phone: before and after the fix</title>
+<style>
+:root{--bg:#f1f1ee;--card:#fff;--line:#d9d9d3;--ink:#1c1c1a;--ink2:#4a4a45;--muted:#6a6a63;--acc:#c24a17;--acct:#fbeae3;--ok:#0d6b5d;--okt:#e3f1ec;--bar:#cfcfc8;--ill:#fff4cf;--illt:#6b5200}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--card:#1e1e1c;--line:#3a3a36;--ink:#f2f2ee;--ink2:#c4c4bc;--muted:#9c9c94;--acc:#f08455;--acct:#33231c;--ok:#6fd6c2;--okt:#16332d;--bar:#45453f;--ill:#3b3210;--illt:#f0d57a}}
+*{box-sizing:border-box}
+html{font-size:18px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1240px;margin:0 auto;padding:22px 28px 36px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:1.1rem;margin:0;font-weight:600;color:var(--ink2)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{font:inherit;font-size:.85rem;border:0;background:none;color:var(--ink2);padding:7px 14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.steps{display:flex;gap:8px;margin:0 0 20px;flex-wrap:wrap}
+.steps button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:20px;padding:6px 14px;cursor:pointer}
+.steps button[aria-current=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.scene{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:44px;align-items:start}
+.scene.wide{grid-template-columns:1fr}
+.phone{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:20px;min-height:580px;display:flex;flex-direction:column;gap:12px;font-size:.9rem}
+.bar{font-size:.75rem;color:var(--muted);display:flex;justify-content:space-between}
+.phone h2{font-size:1.2rem;margin:0;font-weight:600}
+.box{border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.box.warn{background:var(--acct);border-color:transparent}
+.box.good{background:var(--okt);border-color:transparent}
+.box.ill{background:var(--ill);border-color:transparent}
+.big{font-size:1.8rem;font-weight:600;line-height:1.1}
+.sm{font-size:.8rem;color:var(--ink2)}
+.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer;width:100%;text-align:center}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.meter{height:10px;background:var(--bar);border-radius:5px;overflow:hidden;margin-top:6px}
+.meter b{display:block;height:100%;background:var(--acc);transition:width .4s}
+.meter.ok b{background:var(--ok)}
+.tag{display:inline-block;font-size:.7rem;font-weight:600;border-radius:5px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+.tag.m{background:var(--okt);color:var(--ok)}
+.tag.i{background:var(--ill);color:var(--illt)}
+.tag.n{background:var(--acct);color:var(--acc)}
+.cap h3{font-size:2.1rem;line-height:1.15;margin:0 0 14px;font-weight:650}
+.cap p{font-size:1.2rem;color:var(--ink2);margin:0 0 14px}
+.chart{margin-top:18px}
+.row{display:flex;gap:10px;align-items:end;height:150px;margin:6px 0 4px;border-bottom:1px solid var(--line);position:relative}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%}
+.col span{font-size:.8rem;color:var(--ink2)}
+.col i{display:block;width:100%;background:var(--bar);border-radius:3px 3px 0 0}
+.col.post i{background:var(--acc)}
+.col.fade{opacity:.15}
+.labs{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:26px;gap:12px}
+.nav .btn{width:auto;padding:12px 26px;font-size:1.05rem}
+.nav .hint{color:var(--muted);font-size:.85rem}
+.tl{position:relative;height:56px;margin:8px 0 2px}
+.tl .line{position:absolute;left:0;right:0;top:26px;height:6px;background:var(--bar);border-radius:3px}
+.tl .fill{position:absolute;left:0;top:26px;height:6px;background:var(--acc);border-radius:3px;width:0}
+.tl .mk{position:absolute;top:8px;font-size:.62rem;color:var(--ink2);transform:translateX(-50%);text-align:center;white-space:nowrap}
+.tl .mk:after{content:"";display:block;width:2px;height:22px;background:var(--ink2);margin:2px auto 0}
+.tl .mk:first-child:after{margin-left:0}
+.tl .mk.dl{color:var(--acc)}
+.tl .mk.dl:after{background:var(--acc)}
+.tl .now{position:absolute;top:21px;width:16px;height:16px;border-radius:50%;background:var(--acc);transform:translateX(-50%);border:3px solid var(--card)}
+.opts{display:flex;flex-direction:column;gap:10px;margin:6px 0 4px}
+.opt{font:inherit;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 16px;cursor:pointer}
+.opt[aria-pressed=true]{border-color:var(--acc);background:var(--acct)}
+.opt b{font-size:1.1rem}
+.opt div{font-size:.9rem;color:var(--ink2)}
+table{border-collapse:collapse;width:100%;font-size:1.05rem}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.85rem;color:var(--muted);font-weight:600;text-transform:none}
+td:first-child{font-weight:600;width:22%}
+td.bf{color:var(--ink2)}
+td.af{background:var(--okt)}
+.log{width:100%;font-size:.78rem}
+.log td,.log th{padding:5px 6px}
+.log td:first-child{width:auto;font-weight:400;white-space:nowrap}
+.col.mid i{background:var(--acc);opacity:.55}
+.cost{font-size:.8rem;color:var(--muted);margin-top:2px}
+.sp{font-size:.85rem;font-weight:600;margin-top:4px;color:var(--ink)}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 12px;font-size:.85rem;color:var(--ink2)}
+.ctl label{display:flex;flex-direction:column;gap:4px}
+.ctl input{width:100%}
+.banner{font-size:.85rem;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 18px}
+@media (max-width:860px){.scene{grid-template-columns:1fr}html{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Dispatch: Vesper's phone, before and after the fix</h1>
+<div class="seg" role="group" aria-label="Mode"><button id="mg" aria-pressed="true">Guided story</button><button id="me" aria-pressed="false">Explore</button></div>
+</header>
+<div class="steps" id="steps" role="tablist"></div>
+<div class="banner"><b>One example:</b> a flight responder in Old Town. The same rule would apply to any responder whose offers fell. It is not shown or tested for other responders.</div>
+<div id="stage"></div>
+<div class="nav" id="nav"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const weeks=[14,13,15,14,13,14,12,5,2,1];
+const wl=["29 Jun","6 Jul","13 Jul","20 Jul","27 Jul","3 Aug","10 Aug","17 Aug","24 Aug","31 Aug"];
+const names=["1 Before 4.2","2 What changed","3 A fair wait","4 A way back","5 Before and after"];
+let guided=true,sc=0,opt="B",ans=70,deliv=12,lvl=0,anim=null,tNow=0,tDone=false,accepted1=0;
+
+/* One example offer. All seconds are made up (illustration). The sliders change them. */
+const limOf=k=>k==="A"?60:k==="B"?90:60+deliv;
+const limFor=(k,d)=>k==="C"?60+(d||0):limOf(k);
+const OPTS={A:{n:"A. Stay at 60 seconds",d:"The clock starts when the offer is sent.",c:"Late answers keep counting as misses."},B:{n:"B. Back to 90 seconds",d:"The 4.1 wait. The clock starts when the offer is sent.",c:"The next responder is asked 30 seconds later."},C:{n:"C. 60 seconds from delivery",d:"The clock starts when the phone confirms it got the offer.",c:"Needs delivery checking, which is not built.",nb:true}};
+const spare=k=>limOf(k)-ans;
+const spareTxt=k=>{const s=spare(k);return s>=0?`At ${ans}s: accepted, ${s}s to spare.`:`At ${ans}s: moved on, ${-s}s too late.`};
+const LV=["asked much less than usual","asked less than usual","asked a little less than usual","asked as usual"];
+const tag=(k,t)=>`<span class="tag ${k}">${t}</span>`;
+
+function chart(upto){return `<div class="chart"><div class="sm"><b>Vesper's offers a week</b>${tag("m","Measured")}</div><div class="row">${weeks.map((v,i)=>`<div class="col ${i>=7?"post":i===6?"mid":""} ${i>upto?"fade":""}"><span>${v}</span><i style="height:${v*8}px"></i></div>`).join("")}</div><div class="labs"><span>29 Jun</span><span>4.2 shipped 12 Aug, in the week of 10 Aug</span><span>31 Aug</span></div></div>`}
+
+function phone(inner,title){return `<div class="phone"><div class="bar"><span>Vesper · Old Town</span><span>${title||"On duty"}</span></div>${inner}</div>`}
+
+function offerCard(left,total,extra){return `<h2>New offer</h2><div class="box"><b>Old Town · flight needed</b><div class="sm">The system estimates you are 5 minutes away.</div></div><div class="box"><div class="big">${left}s left</div><div class="sm">of ${total}s to answer</div><div class="meter"><b style="width:${Math.max(0,left/total*100)}%"></b></div></div>${extra||""}`}
+
+/* ---------- scenes ---------- */
+function s1(){
+ const body=accepted1===1?`<h2>Accepted</h2><div class="box good"><b>You have the callout.</b><div class="sm">Old Town · flight needed</div></div><div class="sm">Before 4.2 this was most weeks.</div><button class="btn" data-a="reset1">Show the offer again</button>`
+ :accepted1===2?`<h2>Declined</h2><div class="box"><b>You turned this one down.</b><div class="sm">Today a decline costs 0.12, the same as a miss. Whether that should change is not decided.</div></div><button class="btn" data-a="reset1">Show the offer again</button>`
+ :offerCard(74,90,`<button class="btn p" data-a="acc1">Accept</button><button class="btn" data-a="dec1">Decline</button>`);
+ return `<div class="scene"><div>${phone(body)}</div><div class="cap"><h3>Before 4.2, Vesper was the first call in Old Town.</h3><p>Vesper was asked first for 85% of Old Town callouts (61 of 72). That was about 14 offers a week, and 68 taken out of 83 in the six weeks before.</p><p>The wait to answer was 90 seconds.</p>${chart(5)}</div></div>`}
+
+function s2(){
+ const body=`<div class="sm">${tag("i","Mock-up of today's screen")}</div><h2>Offers</h2><div class="box"><div class="big">1 offer this week</div><div class="sm">Your usual is about 14.</div></div><div class="box warn"><b>Why so quiet?</b><div class="sm">No reason is shown. Nothing says what was missed, or what to do.</div></div>`;
+ return `<div class="scene"><div>${phone(body)}</div><div class="cap"><h3>After 4.2, Vesper's offers nearly stopped, and nothing said why.</h3><p>In the week of 10 Aug, 4 of Vesper's 12 pings were missed. In the six weeks before, 3 were. Weekly offers then fell to 5, 2 and 1.</p><p>The same release cut the wait from 90 to 60 seconds and changed the ranking weights. A missed ping costs 0.12 and an accept earns 0.08. Nothing gives a miss back over time.</p><p class="sm">Candidate causes: the shorter wait, the weights, the cost of a miss. All are still being tested. Whether offers reached the phone is unchecked.</p>${chart(9)}</div></div>`}
+
+function optsHtml(){return Object.keys(OPTS).map(k=>`<button class="opt" data-opt="${k}" aria-pressed="${k===opt}"><b>${OPTS[k].n}</b>${OPTS[k].nb?tag("n","Needs build"):""}<div>${OPTS[k].d}</div><div class="cost">Cost: ${OPTS[k].c}</div><div class="sp" data-sp="${k}">${spareTxt(k)}</div></button>`).join("")}
+
+function s3(){
+ return `<div class="scene"><div id="p3"></div><div class="cap"><h3>The fix starts with a fair wait.</h3><p>One example offer. All the seconds are made up. The handler described a buzz, a trip downstairs and a thumb on the screen, but gave no times. Move the sliders to try other answers. ${tag("i","Illustration")}</p><div class="ctl"><label>Vesper answers <b id="ansv">${ans}s</b> after it is sent<input type="range" min="30" max="100" value="${ans}" id="ans"></label><label>The phone gets it <b id="delv">${deliv}s</b> after it is sent<input type="range" min="2" max="25" value="${deliv}" id="deliv"></label></div><div class="opts" role="group" aria-label="Timing option">${optsHtml()}</div><button class="btn p" style="width:auto;padding:11px 24px" data-a="replay">Replay the offer</button></div></div>`}
+
+function p3(){
+ const lim=limOf(opt),t=tNow,ended=tDone;
+ const missed=ans>lim;
+ const delivered=t>=deliv;
+ const scale=Math.max(90,ans+8,60+deliv+6);
+ const pct=x=>x/scale*100;
+ const tl=`<div class="tl"><div class="line"></div><div class="fill" style="width:${pct(Math.min(t,scale))}%"></div><div class="mk" style="left:0;transform:none;text-align:left">sent</div><div class="mk dl" style="left:${pct(deliv)+2}%;top:-8px">got it</div><div class="mk" style="left:${pct(lim)}%">time up</div>${ended&&!missed?`<div class="mk" style="left:${pct(ans)}%;top:-6px">answered</div>`:""}<div class="now" style="left:${pct(Math.min(t,scale))}%"></div></div>`;
+ let main;
+ if(!ended){
+  if(opt==="C"&&!delivered){main=`<h2>Offer on its way</h2><div class="box"><b>Waiting for your phone to confirm.</b><div class="sm">Nothing is shown to you yet. The 60 seconds start when the phone confirms.</div>${tl}</div>`}
+  else{const rem=opt==="C"?60-(t-deliv):lim-t;main=`<h2>New offer</h2><div class="box"><b>Old Town · flight needed</b><div class="sm">The system estimates you are 5 minutes away.</div></div><div class="box"><div class="big">${Math.max(0,Math.ceil(rem))}s left</div><div class="sm">${opt==="C"?"counting from when your phone got it":"counting from when it was sent"}</div>${tl}</div><div class="sm">Delivery: confirmed at ${deliv}s</div>`}
+ }
+ else if(missed){main=`<h2>Offer moved on</h2><div class="box warn"><b>This offer moved on after ${opt==="C"?"60s from delivery":lim+"s"}.</b><div class="sm">The phone got it at ${deliv}s. You answered at ${ans}s, ${ans-lim}s after the wait ended.</div></div><div class="box">${tl}</div><div class="box ill"><b>What gets recorded</b><div class="sm">Delivered at ${deliv}s. Answered at ${ans}s. A slow answer, not a missing offer. ${tag("i","Illustration")}</div></div>`}
+ else{main=`<h2>Accepted</h2><div class="box good"><b>You have the callout.</b><div class="sm">The phone got it at ${deliv}s. You answered at ${ans}s${opt==="C"?", "+(ans-deliv)+"s after delivery":""}. ${lim-ans}s to spare.</div></div><div class="box">${tl}</div><div class="box ill"><b>What gets recorded</b><div class="sm">Delivered at ${deliv}s. Answered at ${ans}s. ${tag("i","Illustration")}</div></div>`}
+ $("p3").innerHTML=phone(main,"Replay");
+}
+function replay(){clearInterval(anim);tNow=0;tDone=false;p3();const end=Math.min(ans,limOf(opt));anim=setInterval(()=>{tNow+=1.4;if(tNow>=end){tNow=end;tDone=true;clearInterval(anim)}p3()},100)}
+
+function s4(){
+ const LOG=[{d:11,a:64},{d:9,a:71},{d:14,a:null},{d:null,a:null},{d:12,a:58}];
+ const res=r=>r.d===null?"Missed: phone never confirmed":r.a===null?"Missed: no answer":(r.a<=limFor(opt,r.d)?"Accepted":"Moved on: answered late");
+ const okN=LOG.filter(r=>res(r)==="Accepted").length;
+ const body=`<h2>Your offers</h2><div class="box"><div class="sm">Where you stand ${tag("i","Illustration")}</div><div class="big" style="font-size:1.35rem" id="pl">You are being ${LV[lvl]}.</div></div>
+<div class="box"><b>Why, most likely</b><div class="sm">In the week of 10 Aug, 4 of your 12 offers were missed. Missed offers lower how often you are asked, and only an accept lifts it back up. That is the likely reason. The ranking weights changed in the same release. This is estimated from the ping log, not a stored score.</div></div>
+<div class="box good"><b>What helps</b><div class="sm">Accept your next offer. Quiet weeks should also count in your favour. ${tag("n","Rule to be set, not built")}</div></div>
+<div class="box"><b>Your last 5 offers</b> ${tag("i","Illustration")}<table class="log"><tr><th></th><th>Phone got it after</th><th>Answered after</th><th>Result</th></tr>${LOG.map((r,i)=>`<tr><td>Offer ${i+1}</td><td>${r.d===null?"never":r.d+"s"}</td><td>${r.a===null?"none":r.a+"s"}</td><td>${res(r)}</td></tr>`).join("")}</table><div class="sm">Follows the option picked in step 3 (${opt}). ${okN} of 5 accepted. "Never confirmed" needs delivery checking. ${tag("n","Needs build")}</div></div>
+<button class="btn p" data-a="accept4">Demo: an offer arrives and you accept</button><button class="btn" data-a="week4">Demo: fast-forward a quiet week</button>`;
+ const card=`<div class="box" style="margin-top:14px"><div class="sm"><b>Handler console, mock-up</b>${tag("n","Needs build, not built")}</div><table class="log"><tr><td>14:02:00</td><td>Offer sent to Vesper</td></tr><tr><td>14:02:12</td><td>Delivered, no answer yet</td></tr><tr><td>14:03:00</td><td>Offer moved on to a nearby responder</td></tr></table><div class="sm">Times are made up. Cover names only, and no one else's score.</div></div>`;
+ return `<div class="scene"><div>${phone(body)}</div><div class="cap"><h3>And a way back, with the reason on screen.</h3><p>Vesper sees why offers are quieter and what brings them back. There is no number to chase.</p><p>Four things are new here. ${tag("n","Needs build")}</p><p style="font-size:1.1rem"><b>Scores ease back</b> over time.<br><b>Delivery is confirmed</b> by the phone.<br><b>Answer times are recorded.</b><br><b>The reason is shown</b> to Vesper. A handler view is not built. This is a mock-up of it:</p>${card}<p class="sm" id="why4" style="margin-top:12px">The size of each recovery step is not decided. It is a rule for the team to set, then test offline.</p></div></div>`}
+
+function s5(){
+ const rows=[["Time to answer","60 seconds, counted from when the offer is sent.","The team's pick: A, B or C. Option C needs delivery checking (Needs build)."],
+ ["A missed offer","Costs 0.12. An accept earns 0.08. Nothing gives a miss back over time.","A rule to ease it back over time is to be set (not built). Whether a miss still costs 0.12 is not decided."],
+ ["Did the phone get it?","Not checked. Sending to the phone is an empty placeholder in the code.","The phone confirms. 'My phone never went off' can be checked."],
+ ["How late was the answer?","Not recorded.","Recorded. Slow answers and missing offers look different."],
+ ["Why Vesper is quiet","No reason shown (mock-up in step 2).","Vesper sees the likely reason and what helps. A handler view is not built."],
+ ["Other responders","Nearby responders took over Old Town work.","Nearby responders' offers may drop when quiet responders recover. To be tested offline."],
+ ["Vesper's offers a week","About 14 a week, then 12, 5, 2, 1 from the week of 10 Aug.","A hope: back toward 14 a week. Not a forecast."]];
+ return `<div class="scene wide"><div class="cap"><h3>Before and after.</h3><table><tr><th></th><th>Today (4.2)</th><th>The fixed world ${tag("n","Needs build")}</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td class="bf">${r[1]}</td><td class="af">${r[2]}</td></tr>`).join("")}</table><p class="sm" style="margin-top:14px">Measured: Vesper's offers a week, the 60-second wait, the 0.12 and 0.08 scores. Estimated from the ping log: where Vesper stands. Illustration: the example offer, answer and delivery times, the last-5 log, and the size of each recovery step. The team decides the wait. The brief has the options.</p></div></div>`}
+
+/* ---------- shell ---------- */
+const SC=[s1,s2,s3,s4,s5];
+function render(){
+ clearInterval(anim);
+ $("stage").innerHTML=SC[sc]();
+ if(sc===2){tNow=0;tDone=false;replay()}
+ $("steps").innerHTML=names.map((n,i)=>`<button role="tab" data-s="${i}" aria-current="${i===sc}">${n}</button>`).join("");
+ $("steps").style.display=guided?"none":"flex";
+ $("nav").innerHTML=guided?`<button class="btn" data-n="-1" ${sc===0?"disabled style='opacity:.4'":""}>Back</button><span class="hint">Step ${sc+1} of 5 · arrow keys work</span><button class="btn p" data-n="1" ${sc===4?"disabled style='opacity:.4'":""}>Next</button>`:`<span></span>`;
+ wire();
+}
+function refreshSp(){document.querySelectorAll("[data-sp]").forEach(e=>e.textContent=spareTxt(e.dataset.sp))}
+function wire(){
+ document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{sc=+b.dataset.s;render()});
+ document.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>go(+b.dataset.n));
+ document.querySelectorAll("[data-opt]").forEach(b=>b.onclick=()=>{opt=b.dataset.opt;document.querySelectorAll("[data-opt]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.opt===opt));replay()});
+ document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>act(b.dataset.a));
+ const a=$("ans");if(a){a.oninput=()=>{ans=+a.value;$("ansv").textContent=ans+"s";refreshSp();replay()};$("deliv").oninput=e=>{deliv=+e.target.value;$("delv").textContent=deliv+"s";refreshSp();replay()}}
+}
+function go(d){sc=Math.max(0,Math.min(4,sc+d));render()}
+function act(a){
+ if(a==="acc1"){accepted1=1;render()}
+ else if(a==="dec1"){accepted1=2;render()}
+ else if(a==="reset1"){accepted1=0;render()}
+ else if(a==="replay")replay();
+ else if(a==="accept4"||a==="week4"){lvl=Math.min(3,lvl+1);render()}
+}
+$("mg").onclick=()=>{guided=true;$("mg").setAttribute("aria-pressed",true);$("me").setAttribute("aria-pressed",false);render()};
+$("me").onclick=()=>{guided=false;$("me").setAttribute("aria-pressed",true);$("mg").setAttribute("aria-pressed",false);render()};
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
+render();
+</script>
+</body>
+</html>

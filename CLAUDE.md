@@ -54,4 +54,5 @@ certification. Everything in it is a fictional teaching scenario.
 **Module 4, the code:** The score rules match the ones above, and only an accept raises a score. Scores are held in memory only, nothing records scores, ranks or answer times, nothing checks that an offer reached the phone, and phone delivery and travel time are empty placeholders.
 **Gap check:** Under 4.2 weights a rival 14 minutes away with a near-full score overtakes a responder 5 minutes away once that responder's score is below about 0.5. Who was asked first since 17 Aug matches this in all four areas.
 **Cause ranking:** `04-x-ray-vision/hypothesis-ranking.md` puts the 60s wait first for the extra misses and the miss penalty second for the four (medium-high). Delivery is untested.
-**Open after Module 4:** Score logs and restart dates; answer times for missed pings; delivery logs for 12–14 Aug; how the reported acceptance rate is counted. No responder has been picked to follow yet.
+**Open after Module 4:** Score logs and restart dates; answer times for missed pings; delivery logs for 12–14 Aug; how the reported acceptance rate is counted.
+The responder I picked: Vesper
